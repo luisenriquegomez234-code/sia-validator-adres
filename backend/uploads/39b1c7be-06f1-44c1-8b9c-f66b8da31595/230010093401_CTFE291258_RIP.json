@@ -1,0 +1,48 @@
+{
+    "numDocumentoIdObligado": "812005130",
+    "numFactura": "CTFE291258",
+    "tipoNota": null,
+    "numNota": null,
+    "usuarios": [
+        {
+            "tipoDocumentoIdentificacion": "CC",
+            "numDocumentoIdentificacion": "6872898",
+            "tipoUsuario": "04",
+            "fechaNacimiento": "1954-12-30",
+            "codSexo": "M",
+            "codPaisResidencia": "170",
+            "codMunicipioResidencia": "23001",
+            "codZonaTerritorialResidencia": "02",
+            "incapacidad": "NO",
+            "consecutivo": 1,
+            "codPaisOrigen": "170",
+            "servicios": {
+                "consultas": [
+                    {
+                        "codPrestador": "230010093401",
+                        "fechaInicioAtencion": "2026-02-27 08:36",
+                        "numAutorizacion": null,
+                        "codConsulta": "890302",
+                        "modalidadGrupoServicioTecSal": "01",
+                        "grupoServicios": "01",
+                        "codServicio": 356,
+                        "finalidadTecnologiaSalud": "16",
+                        "causaMotivoAtencion": "23",
+                        "codDiagnosticoPrincipal": "S360",
+                        "codDiagnosticoRelacionado1": null,
+                        "codDiagnosticoRelacionado2": null,
+                        "codDiagnosticoRelacionado3": null,
+                        "tipoDiagnosticoPrincipal": "01",
+                        "tipoDocumentoIdentificacion": "CC",
+                        "numDocumentoIdentificacion": "6879671",
+                        "vrServicio": 79000,
+                        "conceptoRecaudo": "05",
+                        "valorPagoModerador": 0,
+                        "numFEVPagoModerador": null,
+                        "consecutivo": 1
+                    }
+                ]
+            }
+        }
+    ]
+}

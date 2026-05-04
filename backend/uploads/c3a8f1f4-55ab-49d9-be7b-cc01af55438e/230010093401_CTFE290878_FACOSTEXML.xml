@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:sts="dian:gov:co:facturaelectronica:Structures-2-1" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" xmlns:xades141="http://uri.etsi.org/01903/v1.4.1#" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2 http://docs.oasis-open.org/ubl/os-UBL-2.1/xsd/maindoc/UBL-Invoice-2.1.xsd">
+<ext:UBLExtensions>
+<ext:UBLExtension>
+<ext:ExtensionContent>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="Signature-258c3eca-b7c8-416e-bb4f-c87f44ba713f"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" /><ds:Reference Id="Reference-b08b7719-3728-4ee7-874b-5f751b008311" URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><ds:DigestValue>ZfjUnI6hNJnJqIIB7DgoYuhKSdQlApKJjyGv34mKGkU=</ds:DigestValue></ds:Reference><ds:Reference Id="ReferenceKeyInfo" URI="#Signature-258c3eca-b7c8-416e-bb4f-c87f44ba713f-KeyInfo"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><ds:DigestValue>fOvXNP6Q+CnlxUBGPyGmgpP3z5kYJuLO+9xqNqUKDfU=</ds:DigestValue></ds:Reference><ds:Reference Type="http://uri.etsi.org/01903#SignedProperties" URI="#xmldsig-Signature-258c3eca-b7c8-416e-bb4f-c87f44ba713f-signedprops"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><ds:DigestValue>jIIqw1sAf/ZbNU3HUrGVQRN4TYAm5nInsNdix0Kfry0=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue Id="SignatureValue-258c3eca-b7c8-416e-bb4f-c87f44ba713f">msRV4y3JDy8W6r+YzEhXdZ6T0vfWhbXPW4Mi//EjI9XrFfVIXE1SE9lRbBbBEF4GZkl/5NlwMq+okMlWv25JeDz+brzkiQb75tbPraFO4eCQaPFL+D9IctIox4SysU6HCVbjDICEVNCaWa/p8CnCMyqQKRqly1F/r+ko5Gw474NRg+YDV+VmZw3sOLYMkndxhd8FotdfQfX9lefN5Nlpmhbxv6ucYhEzpEhWNWBdDtufv/ROPM/DbRW97t6OzoXYxHdKPsM7F8L9nNmG1DZ1NVzpKIzEdLj/GWZnWnSsjIu3n1xu6Yaw7D2jjtgMO4J9jzCYcgRhdXVOn5HCAiKvfw==</ds:SignatureValue><ds:KeyInfo Id="Signature-258c3eca-b7c8-416e-bb4f-c87f44ba713f-KeyInfo"><ds:X509Data><ds:X509Certificate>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</ds:X509Certificate></ds:X509Data><ds:KeyValue><ds:RSAKeyValue><ds:Modulus>pEQBGv3V6JpSWTurTiFuv/UkF4AzbrlPeNOaXJjo6NlXR6R8R46UCQfTDWrkse+H1kjUBdLzm7KQ2lUXiBFjHF81pXNGOwWizrMKSdSrX6MpFFN7MiCNsDvSGiYGlQJA/QQbT4EQnBZOXmtQctGTFLADPQvyOOoW/wli5mt23V7mp9XziJ6TUSEso2S4QizUp/Mzgai5r3oEbXzSHEDrnRbTJE3bmAEJ8rRCUcRAhEMDSXIofRXm65dG4sZmqvnZH0WQ4J40GueKAJf5XSZWW5AT/ANru/rY4DClOOAs3OXcrHV+YT47y3SUOt9nTs/ZkqcV9Wl8bX1xj3oAXPq7mw==</ds:Modulus><ds:Exponent>AQAB</ds:Exponent></ds:RSAKeyValue></ds:KeyValue></ds:KeyInfo><ds:Object Id="XadesObjectId-2727b650-79d3-4d52-b06a-df97bef5c84e"><xades:QualifyingProperties xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="QualifyingProperties-0b040dfa-7cdb-45cf-8617-1330d0b02ea1" Target="#Signature-258c3eca-b7c8-416e-bb4f-c87f44ba713f"><xades:SignedProperties Id="xmldsig-Signature-258c3eca-b7c8-416e-bb4f-c87f44ba713f-signedprops"><xades:SignedSignatureProperties><xades:SigningTime>2026-02-25T00:00:00-05:00</xades:SigningTime><xades:SigningCertificate><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><ds:DigestValue>sRb+2XP2/+G0nS7I4xMaB1jgKJi3MkILoDGPLIg3FtQ=</ds:DigestValue></xades:CertDigest><xades:IssuerSerial><ds:X509IssuerName>C=CO, L=Bogota D.C., O=Andes SCD, OU=Division de certificacion entidad final, CN=CA ANDES SCD S.A. Clase II v3, E=info@andesscd.com.co</ds:X509IssuerName><ds:X509SerialNumber>7309944470353301966</ds:X509SerialNumber></xades:IssuerSerial></xades:Cert></xades:SigningCertificate><xades:SignaturePolicyIdentifier><xades:SignaturePolicyId><xades:SigPolicyId><xades:Identifier>https://facturaelectronica.dian.gov.co/politicadefirma/v2/politicadefirmav2.pdf</xades:Identifier><xades:Description /></xades:SigPolicyId><xades:SigPolicyHash><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><ds:DigestValue>dMoMvtcG5aIzgYo0tIsSQeVJBDnUnfSOfBpxXrmor0Y=</ds:DigestValue></xades:SigPolicyHash></xades:SignaturePolicyId></xades:SignaturePolicyIdentifier><xades:SignerRole><xades:ClaimedRoles><xades:ClaimedRole>supplier</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRole></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#Reference-b08b7719-3728-4ee7-874b-5f751b008311"><xades:MimeType>text/xml</xades:MimeType><xades:Encoding>UTF-8</xades:Encoding></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ext:ExtensionContent>
+</ext:UBLExtension>
+<ext:UBLExtension>
+<ext:ExtensionContent>
+	<sts:DianExtensions>
+		<sts:InvoiceControl>
+			<sts:InvoiceAuthorization>18764067974709</sts:InvoiceAuthorization>
+			<sts:AuthorizationPeriod>
+				<cbc:StartDate>2024-03-27</cbc:StartDate>
+               <cbc:EndDate>2026-03-27</cbc:EndDate>
+			</sts:AuthorizationPeriod>
+			<sts:AuthorizedInvoices>
+				<sts:Prefix>FEG</sts:Prefix>
+				<sts:From>1</sts:From>
+				<sts:To>20000</sts:To>
+			</sts:AuthorizedInvoices>
+		</sts:InvoiceControl>
+		<sts:InvoiceSource>
+			<cbc:IdentificationCode listAgencyID="6" listAgencyName="United Nations Economic Commission for Europe" listSchemeURI="urn:oasis:names:specification:ubl:codelist:gc:CountryIdentificationCode-2.1">CO</cbc:IdentificationCode>
+		</sts:InvoiceSource>
+		<sts:SoftwareProvider>
+			<sts:ProviderID schemeAgencyID="195" schemeAgencyName="CO, DIAN (Direccion de Impuestos y Aduanas Nacionales)" schemeID="7" schemeName="31">901644895</sts:ProviderID>
+			<sts:SoftwareID schemeAgencyID="195" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)">44ab8b83-ebdc-461b-8b87-644b40419e56</sts:SoftwareID>
+		</sts:SoftwareProvider>
+		<sts:SoftwareSecurityCode schemeAgencyID="195" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)">7576dc808a759b97ce637221984151dfc054a754375608e15f8b21840572023eea2a873ccf865227b26deea6603276eb</sts:SoftwareSecurityCode>
+		<sts:AuthorizationProvider>
+			<sts:AuthorizationProviderID schemeAgencyID="195" schemeID="4" schemeName="31" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)">800197268</sts:AuthorizationProviderID>
+		</sts:AuthorizationProvider>
+		<sts:QRCode>https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=18b1d1623bc9244e9ae7e903a17c59275f663e83e8d17cc23e3a00bc8a8cf144c81c90a8284afbb6146f0bf7c80d30b4</sts:QRCode>
+	</sts:DianExtensions>
+</ext:ExtensionContent>
+</ext:UBLExtension>
+</ext:UBLExtensions>
+
+<cbc:UBLVersionID>UBL 2.1</cbc:UBLVersionID>
+<cbc:CustomizationID>10</cbc:CustomizationID>
+<cbc:ProfileID>DIAN 2.1: Factura Electrónica de Venta</cbc:ProfileID>
+<cbc:ProfileExecutionID>1</cbc:ProfileExecutionID>
+<cbc:ID>FEG11758</cbc:ID>
+<cbc:UUID schemeID="1" schemeName="CUFE-SHA384">18b1d1623bc9244e9ae7e903a17c59275f663e83e8d17cc23e3a00bc8a8cf144c81c90a8284afbb6146f0bf7c80d30b4</cbc:UUID>
+<cbc:IssueDate>2026-02-25</cbc:IssueDate>
+<cbc:IssueTime>15:49:00-05:00</cbc:IssueTime>
+<cbc:InvoiceTypeCode listAgencyID="195" listAgencyName="CO, DIAN (Direccion de Impuestos y Aduanas Nacionales)" listSchemeURI="http://www.dian.gov.co/contratos/facturaelectronica/v1/InvoiceType">01</cbc:InvoiceTypeCode>
+<cbc:Note>PACIENTE: LUIS CARLOS HUMANEZ VILLADIEGO ID. 78691761 IMPLANTES MARCA MINDRAY CODIGO 2</cbc:Note>
+<cbc:DocumentCurrencyCode listAgencyID="6" listAgencyName="United Nations Economic Commission for Europe" listID="ISO 4217 Alpha">COP</cbc:DocumentCurrencyCode>
+<cbc:LineCountNumeric>6</cbc:LineCountNumeric>
+<cac:OrderReference>
+     <cbc:ID>NA</cbc:ID>
+     <cbc:IssueDate>2026-02-25</cbc:IssueDate>
+</cac:OrderReference>
+<cac:AccountingSupplierParty>
+<cbc:AdditionalAccountID>1</cbc:AdditionalAccountID>
+	<cac:Party>
+		<cac:PartyName>
+			<cbc:Name>GRUPO EMPRESARIAL ORTOSINU S.A.S.</cbc:Name>
+		</cac:PartyName>
+		<cac:PhysicalLocation>
+			<cac:Address>
+				<cbc:ID>23001</cbc:ID>
+				<cbc:CityName>MONTERÍA</cbc:CityName>
+				<cbc:CountrySubentity>Córdoba</cbc:CountrySubentity>
+				<cbc:CountrySubentityCode>23</cbc:CountrySubentityCode>
+				<cac:AddressLine>
+					<cbc:Line>CARRERA 7 NRO. 29-52</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>CO</cbc:IdentificationCode>
+					<cbc:Name languageID="es">Colombia</cbc:Name>
+				</cac:Country>
+			</cac:Address>
+		</cac:PhysicalLocation>
+		<cac:PartyTaxScheme>
+			<cbc:RegistrationName>GRUPO EMPRESARIAL ORTOSINU S.A.S.</cbc:RegistrationName>
+			<cbc:CompanyID schemeAgencyID="195" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)" schemeID="7" schemeName="31">901644895</cbc:CompanyID>
+			<cbc:TaxLevelCode listName="05">O-23</cbc:TaxLevelCode>
+			<cac:RegistrationAddress>
+				<cbc:ID>23001</cbc:ID>
+				<cbc:CityName>MONTERÍA</cbc:CityName>
+				<cbc:PostalZone>230001</cbc:PostalZone>
+				<cbc:CountrySubentity>Córdoba</cbc:CountrySubentity>
+				<cbc:CountrySubentityCode>23</cbc:CountrySubentityCode>
+			    <cac:AddressLine>
+					<cbc:Line>CARRERA 7 NRO. 29-52</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>CO</cbc:IdentificationCode>
+					<cbc:Name languageID="es">Colombia</cbc:Name>
+				</cac:Country>
+			</cac:RegistrationAddress>
+			<cac:TaxScheme>
+				<cbc:ID>01</cbc:ID>
+				<cbc:Name>IVA</cbc:Name>
+			</cac:TaxScheme>
+		</cac:PartyTaxScheme>
+		<cac:PartyLegalEntity>
+			<cbc:RegistrationName>PJ - 901644895 - GRUPO EMPRESARIAL ORTOSINU S.A.S.</cbc:RegistrationName>
+			<cbc:CompanyID schemeAgencyID="195" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)" schemeID="7" schemeName="31">901644895</cbc:CompanyID>
+	        <cac:CorporateRegistrationScheme>
+		        <cbc:ID>FEG</cbc:ID>
+		        <cbc:Name>10181</cbc:Name>
+	        </cac:CorporateRegistrationScheme>
+		</cac:PartyLegalEntity>
+	    <cac:Contact>
+		    <cbc:Name>GRUPO EMPRESARIAL ORTOSINU S.A.S.</cbc:Name>
+		    <cbc:Telephone>3104849053</cbc:Telephone>
+		    <cbc:ElectronicMail>grupoempresarialortosinu@gmail.com</cbc:ElectronicMail>
+	    </cac:Contact>
+	</cac:Party>
+</cac:AccountingSupplierParty>
+
+<cac:AccountingCustomerParty>
+	<cbc:AdditionalAccountID>1</cbc:AdditionalAccountID>
+	<cac:Party>
+		<cac:PartyName>
+			<cbc:Name>ESPECIALISTAS ASOCIADOS S.A</cbc:Name>
+		</cac:PartyName>
+	<cac:PhysicalLocation>
+		<cac:Address>
+				<cbc:ID>23001</cbc:ID>
+				<cbc:CityName>MONTERÍA</cbc:CityName>
+				<cbc:CountrySubentity>Córdoba</cbc:CountrySubentity>
+				<cbc:CountrySubentityCode>23</cbc:CountrySubentityCode>
+				<cac:AddressLine>
+					<cbc:Line>CALLE 27 13 38</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>CO</cbc:IdentificationCode>
+					<cbc:Name languageID="es">Colombia</cbc:Name>
+				</cac:Country>
+		</cac:Address>
+	</cac:PhysicalLocation>
+	<cac:PartyTaxScheme>
+				<cbc:RegistrationName>ESPECIALISTAS ASOCIADOS S.A</cbc:RegistrationName>
+			<cbc:CompanyID schemeAgencyID="195" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)" schemeID="8" schemeName="31">812005130</cbc:CompanyID>
+		<cbc:TaxLevelCode listName="05">R-99-PN</cbc:TaxLevelCode>
+			<cac:RegistrationAddress>
+				<cbc:ID>23001</cbc:ID>
+				<cbc:CityName>MONTERÍA</cbc:CityName>
+				<cbc:CountrySubentity>Córdoba</cbc:CountrySubentity>
+				<cbc:CountrySubentityCode>23</cbc:CountrySubentityCode>
+				<cac:AddressLine>
+					<cbc:Line>CALLE 27 13 38</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>CO</cbc:IdentificationCode>
+					<cbc:Name languageID="es">Colombia</cbc:Name>
+				</cac:Country>
+			</cac:RegistrationAddress>
+		    <cac:TaxScheme>
+		        <cbc:ID>01</cbc:ID>
+		        <cbc:Name>IVA</cbc:Name>
+		    </cac:TaxScheme>
+	</cac:PartyTaxScheme>
+		<cac:PartyLegalEntity>
+			<cbc:RegistrationName>PJ - 812005130 - ESPECIALISTAS ASOCIADOS S.A</cbc:RegistrationName>
+			<cbc:CompanyID schemeAgencyID="195" schemeAgencyName="CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)" schemeID="8" schemeName="31">812005130</cbc:CompanyID>
+		</cac:PartyLegalEntity>
+	<cac:Contact>
+		<cbc:Name>ESPECIALISTAS ASOCIADOS S.A</cbc:Name>
+		<cbc:Telephone>7815553</cbc:Telephone>
+		<cbc:ElectronicMail>auditoriaadmin@traumasyfracturas.com</cbc:ElectronicMail>
+	</cac:Contact>
+	</cac:Party>
+</cac:AccountingCustomerParty>
+
+<cac:PaymentMeans>
+    <cbc:ID>2</cbc:ID>
+    <cbc:PaymentMeansCode>47</cbc:PaymentMeansCode>
+    <cbc:PaymentDueDate>2026-05-26</cbc:PaymentDueDate>
+    <cbc:PaymentID>11820</cbc:PaymentID>
+</cac:PaymentMeans>
+
+ <cac:WithholdingTaxTotal>
+     <cbc:TaxAmount currencyID="COP">142206.00</cbc:TaxAmount>
+     <cac:TaxSubtotal>
+         <cbc:TaxableAmount currencyID="COP">5688240.00</cbc:TaxableAmount>
+         <cbc:TaxAmount currencyID="COP">142206.00</cbc:TaxAmount>
+         <cac:TaxCategory>
+         <cbc:Percent>2.50</cbc:Percent>
+             <cac:TaxScheme>
+                 <cbc:ID>06</cbc:ID>
+                 <cbc:Name>ReteFuente</cbc:Name>
+             </cac:TaxScheme>
+         </cac:TaxCategory>
+     </cac:TaxSubtotal>
+ </cac:WithholdingTaxTotal>
+ <cac:WithholdingTaxTotal>
+     <cbc:TaxAmount currencyID="COP">34129.44</cbc:TaxAmount>
+     <cac:TaxSubtotal>
+         <cbc:TaxableAmount currencyID="COP">5688240.00</cbc:TaxableAmount>
+         <cbc:TaxAmount currencyID="COP">34129.44</cbc:TaxAmount>
+         <cac:TaxCategory>
+         <cbc:Percent>0.600</cbc:Percent>
+             <cac:TaxScheme>
+                 <cbc:ID>07</cbc:ID>
+                 <cbc:Name>ReteICA</cbc:Name>
+             </cac:TaxScheme>
+         </cac:TaxCategory>
+     </cac:TaxSubtotal>
+ </cac:WithholdingTaxTotal>
+
+<cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="COP">5688240.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="COP">0.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="COP">5688240.00</cbc:TaxInclusiveAmount>
+    <cbc:PrepaidAmount currencyID="COP">0.00</cbc:PrepaidAmount>
+    <cbc:PayableAmount currencyID="COP">5688240.00</cbc:PayableAmount>
+</cac:LegalMonetaryTotal>
+
+<cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+	<cbc:InvoicedQuantity unitCode="NIU">1</cbc:InvoicedQuantity>
+	<cbc:LineExtensionAmount currencyID="COP">304180.00</cbc:LineExtensionAmount>
+	<cbc:FreeOfChargeIndicator>false</cbc:FreeOfChargeIndicator>
+	<cac:WithholdingTaxTotal>
+		<cbc:TaxAmount currencyID="COP">7604.50</cbc:TaxAmount>
+	<cac:TaxSubtotal>
+		<cbc:TaxableAmount currencyID="COP">304180.00</cbc:TaxableAmount>
+		<cbc:TaxAmount currencyID="COP">7604.50</cbc:TaxAmount>
+	<cac:TaxCategory>
+		<cbc:Percent>2.50</cbc:Percent>
+	<cac:TaxScheme>
+		<cbc:ID>06</cbc:ID>
+		<cbc:Name>ReteFuente</cbc:Name>
+	</cac:TaxScheme>
+	</cac:TaxCategory>
+	</cac:TaxSubtotal>
+	</cac:WithholdingTaxTotal>
+	<cac:Item>
+		<cbc:Description>TORNILLO DE BLOQUEO 2 4 x 16 MM</cbc:Description>
+	<cac:SellersItemIdentification>
+		<cbc:ID>PA00287</cbc:ID>
+	</cac:SellersItemIdentification>
+ <cac:StandardItemIdentification>
+   <cbc:ID schemeAgencyID="" schemeID="999" schemeName="Estándar de adopción del contribuyente"></cbc:ID>
+ </cac:StandardItemIdentification>
+	</cac:Item>
+	<cac:Price>
+		<cbc:PriceAmount currencyID="COP">304180.00</cbc:PriceAmount>
+		<cbc:BaseQuantity unitCode="NIU">1</cbc:BaseQuantity>
+	</cac:Price>
+</cac:InvoiceLine>
+
+<cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+	<cbc:InvoicedQuantity unitCode="NIU">1</cbc:InvoicedQuantity>
+	<cbc:LineExtensionAmount currencyID="COP">304180.00</cbc:LineExtensionAmount>
+	<cbc:FreeOfChargeIndicator>false</cbc:FreeOfChargeIndicator>
+	<cac:WithholdingTaxTotal>
+		<cbc:TaxAmount currencyID="COP">7604.50</cbc:TaxAmount>
+	<cac:TaxSubtotal>
+		<cbc:TaxableAmount currencyID="COP">304180.00</cbc:TaxableAmount>
+		<cbc:TaxAmount currencyID="COP">7604.50</cbc:TaxAmount>
+	<cac:TaxCategory>
+		<cbc:Percent>2.50</cbc:Percent>
+	<cac:TaxScheme>
+		<cbc:ID>06</cbc:ID>
+		<cbc:Name>ReteFuente</cbc:Name>
+	</cac:TaxScheme>
+	</cac:TaxCategory>
+	</cac:TaxSubtotal>
+	</cac:WithholdingTaxTotal>
+	<cac:Item>
+		<cbc:Description>TORNILLO DE BLOQUEO 2 4 x 18 MM</cbc:Description>
+	<cac:SellersItemIdentification>
+		<cbc:ID>PA00288</cbc:ID>
+	</cac:SellersItemIdentification>
+ <cac:StandardItemIdentification>
+   <cbc:ID schemeAgencyID="" schemeID="999" schemeName="Estándar de adopción del contribuyente"></cbc:ID>
+ </cac:StandardItemIdentification>
+	</cac:Item>
+	<cac:Price>
+		<cbc:PriceAmount currencyID="COP">304180.00</cbc:PriceAmount>
+		<cbc:BaseQuantity unitCode="NIU">1</cbc:BaseQuantity>
+	</cac:Price>
+</cac:InvoiceLine>
+
+<cac:InvoiceLine>
+    <cbc:ID>3</cbc:ID>
+	<cbc:InvoicedQuantity unitCode="NIU">2</cbc:InvoicedQuantity>
+	<cbc:LineExtensionAmount currencyID="COP">608360.00</cbc:LineExtensionAmount>
+	<cbc:FreeOfChargeIndicator>false</cbc:FreeOfChargeIndicator>
+	<cac:WithholdingTaxTotal>
+		<cbc:TaxAmount currencyID="COP">15209.00</cbc:TaxAmount>
+	<cac:TaxSubtotal>
+		<cbc:TaxableAmount currencyID="COP">608360.00</cbc:TaxableAmount>
+		<cbc:TaxAmount currencyID="COP">15209.00</cbc:TaxAmount>
+	<cac:TaxCategory>
+		<cbc:Percent>2.50</cbc:Percent>
+	<cac:TaxScheme>
+		<cbc:ID>06</cbc:ID>
+		<cbc:Name>ReteFuente</cbc:Name>
+	</cac:TaxScheme>
+	</cac:TaxCategory>
+	</cac:TaxSubtotal>
+	</cac:WithholdingTaxTotal>
+	<cac:Item>
+		<cbc:Description>TORNILLO DE BLOQUEO 2 4 x 20 MM</cbc:Description>
+	<cac:SellersItemIdentification>
+		<cbc:ID>PA00289</cbc:ID>
+	</cac:SellersItemIdentification>
+ <cac:StandardItemIdentification>
+   <cbc:ID schemeAgencyID="" schemeID="999" schemeName="Estándar de adopción del contribuyente"></cbc:ID>
+ </cac:StandardItemIdentification>
+	</cac:Item>
+	<cac:Price>
+		<cbc:PriceAmount currencyID="COP">304180.00</cbc:PriceAmount>
+		<cbc:BaseQuantity unitCode="NIU">2</cbc:BaseQuantity>
+	</cac:Price>
+</cac:InvoiceLine>
+
+<cac:InvoiceLine>
+    <cbc:ID>4</cbc:ID>
+	<cbc:InvoicedQuantity unitCode="NIU">2</cbc:InvoicedQuantity>
+	<cbc:LineExtensionAmount currencyID="COP">608360.00</cbc:LineExtensionAmount>
+	<cbc:FreeOfChargeIndicator>false</cbc:FreeOfChargeIndicator>
+	<cac:WithholdingTaxTotal>
+		<cbc:TaxAmount currencyID="COP">15209.00</cbc:TaxAmount>
+	<cac:TaxSubtotal>
+		<cbc:TaxableAmount currencyID="COP">608360.00</cbc:TaxableAmount>
+		<cbc:TaxAmount currencyID="COP">15209.00</cbc:TaxAmount>
+	<cac:TaxCategory>
+		<cbc:Percent>2.50</cbc:Percent>
+	<cac:TaxScheme>
+		<cbc:ID>06</cbc:ID>
+		<cbc:Name>ReteFuente</cbc:Name>
+	</cac:TaxScheme>
+	</cac:TaxCategory>
+	</cac:TaxSubtotal>
+	</cac:WithholdingTaxTotal>
+	<cac:Item>
+		<cbc:Description>TORNILLO CORTICAL 2 4 x 14 MM</cbc:Description>
+	<cac:SellersItemIdentification>
+		<cbc:ID>PA00427</cbc:ID>
+	</cac:SellersItemIdentification>
+ <cac:StandardItemIdentification>
+   <cbc:ID schemeAgencyID="" schemeID="999" schemeName="Estándar de adopción del contribuyente"></cbc:ID>
+ </cac:StandardItemIdentification>
+	</cac:Item>
+	<cac:Price>
+		<cbc:PriceAmount currencyID="COP">304180.00</cbc:PriceAmount>
+		<cbc:BaseQuantity unitCode="NIU">2</cbc:BaseQuantity>
+	</cac:Price>
+</cac:InvoiceLine>
+
+<cac:InvoiceLine>
+    <cbc:ID>5</cbc:ID>
+	<cbc:InvoicedQuantity unitCode="NIU">1</cbc:InvoicedQuantity>
+	<cbc:LineExtensionAmount currencyID="COP">304180.00</cbc:LineExtensionAmount>
+	<cbc:FreeOfChargeIndicator>false</cbc:FreeOfChargeIndicator>
+	<cac:WithholdingTaxTotal>
+		<cbc:TaxAmount currencyID="COP">7604.50</cbc:TaxAmount>
+	<cac:TaxSubtotal>
+		<cbc:TaxableAmount currencyID="COP">304180.00</cbc:TaxableAmount>
+		<cbc:TaxAmount currencyID="COP">7604.50</cbc:TaxAmount>
+	<cac:TaxCategory>
+		<cbc:Percent>2.50</cbc:Percent>
+	<cac:TaxScheme>
+		<cbc:ID>06</cbc:ID>
+		<cbc:Name>ReteFuente</cbc:Name>
+	</cac:TaxScheme>
+	</cac:TaxCategory>
+	</cac:TaxSubtotal>
+	</cac:WithholdingTaxTotal>
+	<cac:Item>
+		<cbc:Description>TORNILLO CORTICAL 2 4 x 16 MM</cbc:Description>
+	<cac:SellersItemIdentification>
+		<cbc:ID>PA00429</cbc:ID>
+	</cac:SellersItemIdentification>
+ <cac:StandardItemIdentification>
+   <cbc:ID schemeAgencyID="" schemeID="999" schemeName="Estándar de adopción del contribuyente"></cbc:ID>
+ </cac:StandardItemIdentification>
+	</cac:Item>
+	<cac:Price>
+		<cbc:PriceAmount currencyID="COP">304180.00</cbc:PriceAmount>
+		<cbc:BaseQuantity unitCode="NIU">1</cbc:BaseQuantity>
+	</cac:Price>
+</cac:InvoiceLine>
+
+<cac:InvoiceLine>
+    <cbc:ID>6</cbc:ID>
+	<cbc:InvoicedQuantity unitCode="NIU">1</cbc:InvoicedQuantity>
+	<cbc:LineExtensionAmount currencyID="COP">3558980.00</cbc:LineExtensionAmount>
+	<cbc:FreeOfChargeIndicator>false</cbc:FreeOfChargeIndicator>
+	<cac:WithholdingTaxTotal>
+		<cbc:TaxAmount currencyID="COP">88974.50</cbc:TaxAmount>
+	<cac:TaxSubtotal>
+		<cbc:TaxableAmount currencyID="COP">3558980.00</cbc:TaxableAmount>
+		<cbc:TaxAmount currencyID="COP">88974.50</cbc:TaxAmount>
+	<cac:TaxCategory>
+		<cbc:Percent>2.50</cbc:Percent>
+	<cac:TaxScheme>
+		<cbc:ID>06</cbc:ID>
+		<cbc:Name>ReteFuente</cbc:Name>
+	</cac:TaxScheme>
+	</cac:TaxCategory>
+	</cac:TaxSubtotal>
+	</cac:WithholdingTaxTotal>
+	<cac:Item>
+		<cbc:Description>PLACA BICOLUMNAR RADIO DISTAL AV ESTANDAR x 3 ORIF IZQ </cbc:Description>
+	<cac:SellersItemIdentification>
+		<cbc:ID>PA00767</cbc:ID>
+	</cac:SellersItemIdentification>
+ <cac:StandardItemIdentification>
+   <cbc:ID schemeAgencyID="" schemeID="999" schemeName="Estándar de adopción del contribuyente"></cbc:ID>
+ </cac:StandardItemIdentification>
+	</cac:Item>
+	<cac:Price>
+		<cbc:PriceAmount currencyID="COP">3558980.00</cbc:PriceAmount>
+		<cbc:BaseQuantity unitCode="NIU">1</cbc:BaseQuantity>
+	</cac:Price>
+</cac:InvoiceLine>
+
+</Invoice>

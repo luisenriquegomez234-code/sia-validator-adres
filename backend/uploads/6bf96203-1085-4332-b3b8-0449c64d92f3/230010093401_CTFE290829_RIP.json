@@ -1,0 +1,99 @@
+{
+    "numDocumentoIdObligado": "812005130",
+    "numFactura": "CTFE290829",
+    "tipoNota": null,
+    "numNota": null,
+    "usuarios": [
+        {
+            "tipoDocumentoIdentificacion": "CC",
+            "numDocumentoIdentificacion": "92547608",
+            "tipoUsuario": "05",
+            "fechaNacimiento": "1984-02-04",
+            "codSexo": "M",
+            "codPaisResidencia": "170",
+            "codMunicipioResidencia": "70001",
+            "codZonaTerritorialResidencia": "02",
+            "incapacidad": "SI",
+            "consecutivo": 1,
+            "codPaisOrigen": "170",
+            "servicios": {
+                "medicamentos": [
+                    {
+                        "codPrestador": "230010093401",
+                        "numAutorizacion": null,
+                        "idMIPRES": null,
+                        "fechaDispensAdmon": "2026-03-06 10:18",
+                        "codDiagnosticoPrincipal": "S822",
+                        "codDiagnosticoRelacionado": null,
+                        "tipoMedicamento": "01",
+                        "codTecnologiaSalud": "00029313-02",
+                        "nomTecnologiaSalud": "CEFRADINA",
+                        "concentracionMedicamento": 0,
+                        "unidadMedida": 168,
+                        "formaFarmaceutica": "COLFF001",
+                        "unidadMinDispensa": 66,
+                        "cantidadMedicamento": 28,
+                        "diasTratamiento": 1,
+                        "tipoDocumentoIdentificacion": "CC",
+                        "numDocumentoIdentificacion": "6888053",
+                        "vrUnitMedicamento": 1200,
+                        "vrServicio": 33600,
+                        "conceptoRecaudo": "05",
+                        "valorPagoModerador": 0,
+                        "numFEVPagoModerador": null,
+                        "consecutivo": 1
+                    },
+                    {
+                        "codPrestador": "230010093401",
+                        "numAutorizacion": null,
+                        "idMIPRES": null,
+                        "fechaDispensAdmon": "2026-03-06 10:18",
+                        "codDiagnosticoPrincipal": "S822",
+                        "codDiagnosticoRelacionado": null,
+                        "tipoMedicamento": "01",
+                        "codTecnologiaSalud": "19935303-04",
+                        "nomTecnologiaSalud": "PARACETAMOL",
+                        "concentracionMedicamento": 0,
+                        "unidadMedida": 168,
+                        "formaFarmaceutica": "COLFF001",
+                        "unidadMinDispensa": 66,
+                        "cantidadMedicamento": 20,
+                        "diasTratamiento": 1,
+                        "tipoDocumentoIdentificacion": "CC",
+                        "numDocumentoIdentificacion": "6888053",
+                        "vrUnitMedicamento": 247,
+                        "vrServicio": 4940,
+                        "conceptoRecaudo": "05",
+                        "valorPagoModerador": 0,
+                        "numFEVPagoModerador": null,
+                        "consecutivo": 2
+                    }
+                ],
+                "procedimientos": [
+                    {
+                        "codPrestador": "230010093401",
+                        "fechaInicioAtencion": "2026-03-06 10:16",
+                        "idMIPRES": null,
+                        "numAutorizacion": null,
+                        "codProcedimiento": "786701",
+                        "viaIngresoServicioSalud": "05",
+                        "modalidadGrupoServicioTecSal": "01",
+                        "grupoServicios": "04",
+                        "codServicio": 207,
+                        "finalidadTecnologiaSalud": "44",
+                        "tipoDocumentoIdentificacion": "CC",
+                        "numDocumentoIdentificacion": "6888053",
+                        "codDiagnosticoPrincipal": "S822",
+                        "codDiagnosticoRelacionado": null,
+                        "codComplicacion": null,
+                        "vrServicio": 1114700,
+                        "conceptoRecaudo": "05",
+                        "valorPagoModerador": 0,
+                        "numFEVPagoModerador": null,
+                        "consecutivo": 1
+                    }
+                ]
+            }
+        }
+    ]
+}

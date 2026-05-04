@@ -1,0 +1,17 @@
+[
+    {
+        "NUM_FACTURA": "columna 1",
+        "NIT_PRESTADOR": 812005130,
+        "Tipo_de_servicio": "columna 3",
+        "Codigo_general_del_procedimiento_quirurgico": null,
+        "Consecutivo_procedimiento_quirurgico": null,
+        "Codigo_del_servicio": "columna 4",
+        "Codificacion_CUPS": null,
+        "Descripcion_del_servicio_o_elemento_reclamado": "columna 5",
+        "Cantidad_de_servicios": "columna 6",
+        "Valor_unitario_facturado": "columna 7",
+        "Valor_unitario_reclamado": "columna 7",
+        "Valor_total_facturado": "columna 8",
+        "Valor_total_reclamado": "columna 9"
+    }
+]

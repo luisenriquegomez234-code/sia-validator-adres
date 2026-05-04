@@ -1,0 +1,57 @@
+{
+    "ResultState": true,
+    "ProcesoId": 183529276,
+    "NumFactura": "CTFE291376",
+    "CodigoUnicoValidacion": "c9181508fff981e54c7ef583a1bb7e939e8112bc21023a1ad79857567868d4a34c06656e99ed05da71e4f81a4031a645",
+    "FechaRadicacion": "2026-03-13T21:44:56.1482158+00:00",
+    "RutaArchivos": null,
+    "Ambiente": "DockerProduction",
+    "Modulo": "FacturaElectronica",
+    "ModalidadPago": "Pago por evento.",
+    "PeriodoAtencion": {
+        "FechaInicio": "2026-03-10T00:00:00",
+        "FechaFin": "2026-03-10T00:00:00"
+    },
+    "ResultadosValidacion": [
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC017",
+            "Descripcion": "El código de CUPS puede ser validado que corresponda a la cobertura o plan de beneficios informada en la factura electrónica de venta.",
+            "Observaciones": "Verificar tabla de referencia Dato (873121)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC019",
+            "Descripcion": "El código de CUPS se puede validar con el diagnóstico principal.",
+            "Observaciones": "Verificar tabla de referencia Dato (873121)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC051",
+            "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+            "Observaciones": "Finalidad 15 - Edad del usuario 67",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].finalidadTecnologiaSalud",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC051",
+            "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+            "Observaciones": "Finalidad 15 - sexo del usuario M",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].finalidadTecnologiaSalud",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC059",
+            "Descripcion": "El código de CUPS puede ser validado con el grupo de servicio, servicio, finalidad o causa.",
+            "Observaciones": "Verificar tabla de referencia codProcedimiento (873121) - Finalidad (15)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+            "Fuente": "Rips"
+        }
+    ]
+}

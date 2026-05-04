@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sia-primary: #6B2D7B;
+  --sia-secondary: #9d4ead;
+  --sia-bg: #0a0a0f;
+  --sia-card: #161625;
+  --sia-border: #2a2a4e;
+}
+
+body {
+  @apply bg-[#0a0a0f] text-white antialiased;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glassmorphism & Cards */
+.card {
+  @apply bg-[#161625]/60 backdrop-blur-xl border border-[#2a2a4e] rounded-2xl p-6 
+         shadow-2xl shadow-black/50 transition-all duration-300;
+}
+
+.card:hover {
+  @apply border-[#6B2D7B]/40 bg-[#161625]/80;
+}
+
+/* Badges de severidad con estilo neón sutil */
+.badge-critico {
+  @apply bg-red-500/10 text-red-400 border border-red-500/30 
+         px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+}
+
+.badge-advertencia {
+  @apply bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 
+         px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+}
+
+.badge-ok {
+  @apply bg-green-500/10 text-green-400 border border-green-500/30 
+         px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+}
+
+/* Inputs Premium */
+.input-field {
+  @apply bg-[#0a0a0f]/50 border border-[#2a2a4e] 
+         rounded-xl px-4 py-3 text-white
+         focus:outline-none focus:ring-2 focus:ring-[#6B2D7B]/50 focus:border-[#6B2D7B]
+         placeholder:text-gray-600 transition-all font-mono text-sm;
+}
+
+/* Botones con Gradiente solicitado */
+.btn-primary {
+  @apply bg-gradient-to-r from-[#6B2D7B] to-[#9d4ead] 
+         hover:from-[#9d4ead] hover:to-[#6B2D7B]
+         text-white font-bold py-3 px-8 rounded-xl 
+         transition-all duration-300 shadow-lg shadow-[#6B2D7B]/20
+         active:scale-[0.98] disabled:opacity-50 disabled:grayscale
+         flex items-center justify-center gap-3;
+}
+
+.btn-secondary {
+  @apply bg-[#2a2a4e]/50 border border-[#3a3a6e] 
+         hover:bg-[#2a2a4e] hover:border-[#6B2D7B]/50
+         text-gray-300 hover:text-white font-semibold py-3 px-6 rounded-xl 
+         transition-all duration-300
+         flex items-center justify-center gap-2;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { 
+  background: #2a2a4e; 
+  border-radius: 10px;
+  border: 2px solid #0a0a0f;
+}
+::-webkit-scrollbar-thumb:hover { background: #6B2D7B; }

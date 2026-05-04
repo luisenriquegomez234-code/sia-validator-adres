@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "archivo_origen": "Diccionario_de_campos_FUR SERVICIOS.xlsx",
+    "hoja_origen": "CAMPOS FUR SERVICIOS",
+    "fila_inicio": 3,
+    "fila_fin": 15,
+    "campos_explicitos_extraidos": 13,
+    "objetivo": "Convertir el diccionario de campos en reglas de negocio estrictas para validación por IA",
+    "idioma": "es"
+  },
+  "reglas_globales": [
+    "Ningún campo obligatorio puede venir vacío.",
+    "Cuando un campo sea condicionalmente obligatorio y la condición no se cumpla, el campo debe venir vacío.",
+    "Cuando una regla indique 'mayor que cero', el valor debe ser estrictamente positivo.",
+    "Cuando una regla indique longitud máxima, el valor no puede excederla.",
+    "Si una validación depende de otro campo, ambos valores deben verificarse en conjunto.",
+    "Si el valor no cumple la codificación específica del tipo de servicio, la IA debe marcarlo como inválido.",
+    "No inferir valores faltantes; toda excepción debe ser explícita en la regla correspondiente."
+  ],
+  "campos": [
+    {
+      "id": "FUR-001",
+      "campo": "NUM_FACTURA",
+      "concepto": "Número de factura",
+      "fila_excel": 3,
+      "origen_dato": "RIPS",
+      "rips_field": "Datos Relativos a la transacción / numFactura",
+      "obligatorio": true,
+      "tipo_dato": "alfanumérico",
+      "longitud_maxima": 20,
+      "restricciones": [
+        "Debe contener el número de factura o consecutivo definido por la entidad según la DIAN.",
+        "No debe exceder 20 caracteres.",
+        "No puede venir vacío."
+      ],
+      "validacion": "Aceptar solo texto alfanumérico de hasta 20 caracteres."
+    },
+    {
+      "id": "FUR-002",
+      "campo": "NIT_PRESTADOR",
+      "concepto": "NIT del Prestador",
+      "fila_excel": 4,
+      "origen_dato": "RIPS",
+      "rips_field": "Datos Relativos a la transacción / numDocumentoldObligado",
+      "obligatorio": true,
+      "tipo_dato": "numérico",
+      "longitud_maxima": 10,
+      "restricciones": [
+        "Debe contener el NIT del prestador sin dígito de verificación.",
+        "Si el prestador es una IPS, debe tener máximo 9 dígitos.",
+        "Si el prestador independiente factura con cédula de 10 dígitos, se deben registrar los 10 dígitos.",
+        "No puede venir vacío."
+      ],
+      "validacion": "Aceptar solo dígitos; longitud máxima 10."
+    },
+    {
+      "id": "FUR-003",
+      "campo": "Tipo_de_servicio",
+      "concepto": "Tipo de servicio",
+      "fila_excel": 5,
+      "origen_dato": "Prestador",
+      "rips_field": "No aplica",
+      "obligatorio": true,
+      "tipo_dato": "código cerrado",
+      "longitud_maxima": 1,
+      "valores_permitidos": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "restricciones": [
+        "Debe contener exactamente uno de estos valores: 1, 2, 3, 4, 5, 6, 7, 8.",
+        "No puede venir vacío."
+      ],
+      "significados": {
+        "1": "Medicamentos",
+        "2": "Procedimientos",
+        "3": "Transporte primario",
+        "4": "Transporte secundario",
+        "5": "Insumos",
+        "6": "Dispositivos médicos",
+        "7": "Material de osteosíntesis",
+        "8": "Procedimiento no incluido"
+      },
+      "validacion": "Validar pertenencia a lista cerrada 1..8."
+    },
+    {
+      "id": "FUR-004",
+      "campo": "Codigo_general_del_procedimiento_quirurgico",
+      "concepto": "Código general del procedimiento quirúrgico",
+      "fila_excel": 6,
+      "origen_dato": "Prestador",
+      "rips_field": "No aplica",
+      "obligatorio_condicional": true,
+      "condicion_obligatoriedad": "Solo cuando Tipo_de_servicio = '2'. Debe estar vacío para Tipo_de_servicio en {1,3,4,5,6,7,8}.",
+      "tipo_dato": "numérico",
+      "longitud_maxima": 6,
+      "restricciones": [
+        "Para tipo de servicio 2, debe registrar el código SOAT del procedimiento quirúrgico facturado.",
+        "Para tipo de servicio distinto de 2, el campo debe estar vacío."
+      ],
+      "validacion": "Si Tipo_de_servicio != 2 entonces valor nulo/vacío; si =2 aceptar solo dígitos de hasta 6 caracteres."
+    },
+    {
+      "id": "FUR-005",
+      "campo": "Consecutivo_procedimiento_quirurgico",
+      "concepto": "Consecutivo Procedimiento quirúrgico",
+      "fila_excel": 7,
+      "origen_dato": "RIPS",
+      "rips_field": "No aplica",
+      "obligatorio_condicional": true,
+      "condicion_obligatoriedad": "Solo cuando Tipo_de_servicio = '2'. Debe estar vacío para Tipo_de_servicio en {1,3,4,5,6,7,8}.",
+      "tipo_dato": "numérico",
+      "longitud_maxima": 2,
+      "restricciones": [
+        "Debe usarse para definir un consecutivo por cada cirugía realizada.",
+        "Debe repetirse para cada uno de los códigos relacionados dentro del mismo procedimiento quirúrgico.",
+        "Los valores esperados son secuenciales (1, 2, 3, 4, ...), según la cantidad de procedimientos reclamados.",
+        "Para tipo de servicio distinto de 2, el campo debe estar vacío."
+      ],
+      "validacion": "Si Tipo_de_servicio != 2 entonces vacío; si =2 aceptar enteros positivos de hasta 2 dígitos."
+    },
+    {
+      "id": "FUR-006",
+      "campo": "Codigo_del_servicio",
+      "concepto": "Código del servicio",
+      "fila_excel": 8,
+      "origen_dato": "RIPS / PRESTADOR",
+      "rips_field": "Medicamentos / Datos de medicamentos / codTecnologiaSalud; Dispositivos médicos y Material de Osteosíntesis / Datos de Otros Servicios / codTecnologiaSalud",
+      "obligatorio_condicional": true,
+      "condicion_obligatoriedad": "Obligatorio según el tipo de servicio. Para Tipo_de_servicio = '3', '4' u '8', el campo debe estar vacío. Para Tipo_de_servicio = '1' usar CUM/IUM/DCI según corresponda. Para Tipo_de_servicio = '2' usar el código SOAT. Para Tipo_de_servicio = '5', '6' o '7' usar registro INVIMA o, en su defecto, el código registrado en RIPS.",
+      "tipo_dato": "alfanumérico",
+      "longitud_maxima": 20,
+      "restricciones": [
+        "Debe cumplir la codificación específica según el tipo de servicio.",
+        "No debe venir vacío cuando el tipo de servicio requiera codificación.",
+        "Debe venir vacío para transporte primario, transporte secundario y procedimiento no incluido."
+      ],
+      "validacion": "Aplicar reglas por tipo de servicio; validar vacío o código conforme a la categoría.",
+      "detalle_por_tipo": {
+        "1": [
+          "Usar CUM del INVIMA y del Ministerio de Salud.",
+          "Para medicamentos vitales no disponibles importados, registrar el IUM.",
+          "Para preparaciones magistrales, registrar el DCI."
+        ],
+        "2": [
+          "Usar códigos según Manual Tarifario SOAT."
+        ],
+        "5": [
+          "Registrar registro INVIMA cuando exista; en su defecto, el código del RIPS."
+        ],
+        "6": [
+          "Registrar registro INVIMA cuando exista; en su defecto, el código del RIPS."
+        ],
+        "7": [
+          "Registrar registro INVIMA cuando exista; en su defecto, el código del RIPS."
+        ],
+        "3": [
+          "Debe estar vacío."
+        ],
+        "4": [
+          "Debe estar vacío."
+        ],
+        "8": [
+          "Debe estar vacío."
+        ]
+      }
+    },
+    {
+      "id": "FUR-007",
+      "campo": "Codificacion_CUPS",
+      "concepto": "Codificación CUPS",
+      "fila_excel": 9,
+      "origen_dato": "RIPS",
+      "rips_field": "Datos de los Procedimientos / codProcedimiento",
+      "obligatorio_condicional": true,
+      "condicion_obligatoriedad": "Debe diligenciarse si el RIPS corresponde a Consultas, Procedimientos, Urgencias con hospitalización, Hospitalización u Otros servicios. No aplica para Medicamentos, Material de osteosíntesis, Insumos y Dispositivos médicos.",
+      "tipo_dato": "alfanumérico",
+      "longitud_maxima": 6,
+      "restricciones": [
+        "El código debe ser concordante con el registrado en RIPS.",
+        "No aplica para medicamentos, material de osteosíntesis, insumos y dispositivos médicos."
+      ],
+      "validacion": "Si aplica, aceptar alfanumérico de hasta 6 caracteres; si no aplica, el campo debe estar vacío."
+    },
+    {
+      "id": "FUR-008",
+      "campo": "Descripción_del_servicio_o_elemento_reclamado",
+      "concepto": "Descripción del servicio o elemento reclamado",
+      "fila_excel": 10,
+      "origen_dato": "RIPS",
+      "rips_field": "Datos de otros servicios / nomTecnologiaSalud",
+      "obligatorio": true,
+      "tipo_dato": "texto",
+      "longitud_maxima": 100,
+      "restricciones": [
+        "Debe contener la misma información registrada en RIPS en el campo nomTecnologiaSalud.",
+        "No puede venir vacío."
+      ],
+      "validacion": "Aceptar texto de hasta 100 caracteres."
+    },
+    {
+      "id": "FUR-009",
+      "campo": "Cantidad_de_servicios",
+      "concepto": "Cantidad de servicios",
+      "fila_excel": 11,
+      "origen_dato": "Prestador",
+      "rips_field": "Datos de registro de medicamentos / cantidadMedicamento; Datos Otros Servicios / cantidadOS",
+      "obligatorio": true,
+      "tipo_dato": "numérico",
+      "longitud_maxima": 15,
+      "restricciones": [
+        "Debe ser mayor que cero.",
+        "Para Tipo_de_servicio = '2' y una actividad diferente a procedimiento quirúrgico, registrar la cantidad reclamada.",
+        "Para Tipo_de_servicio = '1', '3', '4', '5', '6' y '7', registrar la cantidad reclamada.",
+        "Para Tipo_de_servicio = '2' y un procedimiento quirúrgico definido en el Decreto 780 de 2016, cada componente debe registrar 1.",
+        "Cada componente del procedimiento quirúrgico debe linearse por separado."
+      ],
+      "validacion": "Aceptar enteros mayores que 0; si el servicio es quirúrgico, forzar valor 1 por componente."
+    },
+    {
+      "id": "FUR-010",
+      "campo": "Valor_unitario_facturado",
+      "concepto": "Valor unitario facturado",
+      "fila_excel": 12,
+      "origen_dato": "RIPS",
+      "rips_field": "Consultas / vrServicio; Procedimientos / vrServicio; Medicamentos / vrUnitMedicamento; Otros servicios / vrUnitOS",
+      "obligatorio": true,
+      "tipo_dato": "numérico",
+      "longitud_maxima": 15,
+      "restricciones": [
+        "Debe registrarse sin separador de miles y sin decimales.",
+        "Debe ser mayor que cero.",
+        "Para Tipo_de_servicio = '2', debe ser igual o menor a las tarifas definidas en el Manual Tarifario SOAT según la fecha de prestación del servicio."
+      ],
+      "validacion": "Aceptar solo números enteros positivos de hasta 15 dígitos."
+    },
+    {
+      "id": "FUR-011",
+      "campo": "Valor_unitario_reclamado",
+      "concepto": "Valor unitario reclamado",
+      "fila_excel": 13,
+      "origen_dato": "Prestador",
+      "rips_field": "No aplica",
+      "obligatorio": true,
+      "tipo_dato": "numérico",
+      "longitud_maxima": 15,
+      "restricciones": [
+        "Debe ser mayor que cero.",
+        "Debe ser menor o igual al valor unitario facturado."
+      ],
+      "validacion": "Aceptar solo números enteros positivos de hasta 15 dígitos y validar <= Valor_unitario_facturado."
+    },
+    {
+      "id": "FUR-012",
+      "campo": "Valor_total_facturado",
+      "concepto": "Valor total facturado",
+      "fila_excel": 14,
+      "origen_dato": "RIPS",
+      "rips_field": "Consultas / vrServicio; Procedimientos / vrServicio; Medicamentos / vrServicio; Otros servicios / vrServicio",
+      "obligatorio": true,
+      "tipo_dato": "numérico",
+      "longitud_maxima": 15,
+      "restricciones": [
+        "Debe ser mayor que cero.",
+        "Debe ser exactamente igual a Cantidad_de_servicios × Valor_unitario_facturado."
+      ],
+      "validacion": "Validar fórmula Cantidad_de_servicios * Valor_unitario_facturado."
+    },
+    {
+      "id": "FUR-013",
+      "campo": "Valor_total_reclamado",
+      "concepto": "Valor total reclamado",
+      "fila_excel": 15,
+      "origen_dato": "Prestador",
+      "rips_field": "No aplica",
+      "obligatorio": true,
+      "tipo_dato": "numérico",
+      "longitud_maxima": 15,
+      "restricciones": [
+        "Debe ser mayor que cero.",
+        "Debe ser menor o igual al valor total facturado."
+      ],
+      "validacion": "Aceptar solo números enteros positivos de hasta 15 dígitos y validar <= Valor_total_facturado."
+    }
+  ]
+}

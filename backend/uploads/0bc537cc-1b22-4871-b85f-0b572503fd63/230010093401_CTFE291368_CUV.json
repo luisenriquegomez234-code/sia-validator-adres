@@ -1,0 +1,89 @@
+{
+    "ResultState": true,
+    "ProcesoId": 183482575,
+    "NumFactura": "CTFE291368",
+    "CodigoUnicoValidacion": "54bb543102d0b22e23298c51ce21ff7bd284a8afb570ba50da50b09bc375dbba18fed232e12af8d0d3e39c2ffac9b866",
+    "FechaRadicacion": "2026-03-13T21:13:38.9489556+00:00",
+    "RutaArchivos": null,
+    "Ambiente": "DockerProduction",
+    "Modulo": "FacturaElectronica",
+    "ModalidadPago": "Pago por evento.",
+    "PeriodoAtencion": {
+        "FechaInicio": "2026-02-02T00:00:00",
+        "FechaFin": "2026-02-02T00:00:00"
+    },
+    "ResultadosValidacion": [
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC017",
+            "Descripcion": "El código de CUPS puede ser validado que corresponda a la cobertura o plan de beneficios informada en la factura electrónica de venta.",
+            "Observaciones": "Verificar tabla de referencia Dato (879121)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC017",
+            "Descripcion": "El código de CUPS puede ser validado que corresponda a la cobertura o plan de beneficios informada en la factura electrónica de venta.",
+            "Observaciones": "Verificar tabla de referencia Dato (879121)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[1].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC018",
+            "Descripcion": "El código de CUPS se puede validar según la cantidad de veces que se informe por paciente y por día.",
+            "Observaciones": "Código procedimiento : 879121 - Fecha Atención: 2026-02-02",
+            "PathFuente": "usuarios[0].procedimientos[0].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC019",
+            "Descripcion": "El código de CUPS se puede validar con el diagnóstico principal.",
+            "Observaciones": "Verificar tabla de referencia Dato (879121)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC019",
+            "Descripcion": "El código de CUPS se puede validar con el diagnóstico principal.",
+            "Observaciones": "Verificar tabla de referencia Dato (879121)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[1].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC051",
+            "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+            "Observaciones": "Finalidad 15 - sexo del usuario M",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].finalidadTecnologiaSalud",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC051",
+            "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+            "Observaciones": "Finalidad 15 - sexo del usuario M",
+            "PathFuente": "usuarios[0].servicios.procedimiento[1].finalidadTecnologiaSalud",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC059",
+            "Descripcion": "El código de CUPS puede ser validado con el grupo de servicio, servicio, finalidad o causa.",
+            "Observaciones": "Verificar tabla de referencia codProcedimiento (879121) - Finalidad (15)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC059",
+            "Descripcion": "El código de CUPS puede ser validado con el grupo de servicio, servicio, finalidad o causa.",
+            "Observaciones": "Verificar tabla de referencia codProcedimiento (879121) - Finalidad (15)",
+            "PathFuente": "usuarios[0].servicios.procedimiento[1].codProcedimiento",
+            "Fuente": "Rips"
+        }
+    ]
+}

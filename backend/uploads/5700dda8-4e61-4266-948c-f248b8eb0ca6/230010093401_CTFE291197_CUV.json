@@ -1,0 +1,41 @@
+{
+    "ResultState": true,
+    "ProcesoId": 182360290,
+    "NumFactura": "CTFE291197",
+    "CodigoUnicoValidacion": "0b06a4dce68c32df69d4301519b6453169c23097a49f75897c85644e0b11627be170160218ff50265f05b451664a9ecc",
+    "FechaRadicacion": "2026-03-12T21:34:10.5646358+00:00",
+    "RutaArchivos": null,
+    "Ambiente": "DockerProduction",
+    "Modulo": "FacturaElectronica",
+    "ModalidadPago": "Pago por evento.",
+    "PeriodoAtencion": {
+        "FechaInicio": "2026-02-27T00:00:00",
+        "FechaFin": "2026-02-27T00:00:00"
+    },
+    "ResultadosValidacion": [
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC017",
+            "Descripcion": "El código de CUPS puede ser validado que corresponda a la cobertura o plan de beneficios informada en la factura electrónica de venta.",
+            "Observaciones": "Verificar tabla de referencia Dato (890302)",
+            "PathFuente": "usuarios[0].servicios.consulta[0].codConsulta",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC019",
+            "Descripcion": "El código de CUPS se puede validar con el diagnóstico principal.",
+            "Observaciones": "Verificar tabla de referencia Dato (890302)",
+            "PathFuente": "usuarios[0].servicios.consulta[0].codConsulta",
+            "Fuente": "Rips"
+        },
+        {
+            "Clase": "NOTIFICACION",
+            "Codigo": "RVC059",
+            "Descripcion": "El código de CUPS puede ser validado con el grupo de servicio, servicio, finalidad o causa.",
+            "Observaciones": "Verificar tabla de referencia CodConsulta (890302) - Finalidad (16)",
+            "PathFuente": "usuarios[0].servicios.consulta[0].codConsulta",
+            "Fuente": "Rips"
+        }
+    ]
+}

@@ -1,0 +1,1239 @@
+{
+  "archivo_origen": "Diccionario_de_campos_FUR.xlsx",
+  "hoja_origen": "CAMPOS FUR",
+  "total_secciones": 10,
+  "total_campos": 62,
+  "reglas_globales": [
+    "Diligenciar solo los campos aplicables según la naturaleza del evento, el estado de aseguramiento y el tipo de atención seleccionado.",
+    "Cuando una regla indique que un campo debe venir vacío, no se debe enviar ningún valor, ni siquiera ceros, espacios o texto equivalente.",
+    "Respetar estrictamente los tipos de dato y la longitud máxima de cada campo.",
+    "Cuando un campo tenga lista de valores permitidos, solo se admiten exactamente esos valores.",
+    "Las fechas deben enviarse en formato AAAA-MM-DD y la hora en formato HH:MM de 24 horas.",
+    "Los campos alfanuméricos y de texto deben conservar la información tal como aparece en el documento fuente, sin inventar ni normalizar contenido no permitido."
+  ],
+  "secciones": [
+    {
+      "section": "I. DATOS PRESTADOR",
+      "fields": [
+        {
+          "no": 1,
+          "concepto": "NIT del Prestador",
+          "nombre_campo": "NIT_PRESTADOR",
+          "tipo_referencia": "Numérico",
+          "longitud": 10,
+          "descripcion_original": "Campo obligatorio. Número de Identificación Tributaria sin dígito de verificación del prestador que factura.  Si el PSS es una IPS debe tener un máximo de 9 dígitos ya que va sin el dígito de verificación.\nSi el prestador independiente que factura tiene cédula con 10 dígitos deberá colocar los 10 dígitos correspondientes.",
+          "reglas": [
+            "Campo obligatorio.",
+            "Número de Identificación Tributaria sin dígito de verificación del prestador que factura.",
+            "Si el PSS es una IPS debe tener un máximo de 9 dígitos ya que va sin el dígito de verificación.",
+            "Si el prestador independiente que factura tiene cédula con 10 dígitos deberá colocar los 10 dígitos correspondientes."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "section": "II. DATOS RECLAMACIÓN",
+      "fields": [
+        {
+          "no": 2,
+          "concepto": "Número de Factura",
+          "nombre_campo": "NUM_FACTURA",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Campo obligatorio. Número que corresponde al sistema de numeración o consecutivo de cada entidad según las disposiciones de la DIAN.",
+          "reglas": [
+            "Campo obligatorio.",
+            "Número que corresponde al sistema de numeración o consecutivo de cada entidad según las disposiciones de la DIAN."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "section": "III. DATOS VICTIMA",
+      "fields": [
+        {
+          "no": 3,
+          "concepto": "Tipo de documento de identidad de la víctima",
+          "nombre_campo": "Tipo_documento_identidad_victima",
+          "tipo_referencia": "CC, CE, CD, PA, PE, RC, TI, CN, DE, PT, SC, AS, MS",
+          "longitud": 2,
+          "descripcion_original": "Campo obligatorio. Define el tipo de documento de identificación de la víctima, puede ser: \n\nCC=\tCédula de ciudadanía \nCE=\tCédula de extranjería \nCD=\tCarné diplomático \nPA=\tPasaporte \nPE=\tPermiso especial de permanencia \nRC=\tRegistro civil de nacimiento \nTI= Tarjeta de identidad \nCN=\tCertificado de nacido vivo \nDE=\tDocumento extranjero \nPT=\tPermiso por protección temporal \nSC=\tSalvoconducto \nAS=\tAdulto sin identificar \nMS=\tMenor sin identificar",
+          "reglas": [
+            "Campo obligatorio.",
+            "Define el tipo de documento de identificación de la víctima, puede ser:",
+            "CC=\tCédula de ciudadanía \nCE=\tCédula de extranjería \nCD=\tCarné diplomático \nPA=\tPasaporte \nPE=\tPermiso especial de permanencia \nRC=\tRegistro civil de nacimiento \nTI= Tarjeta de identidad \nCN=\tCertificado de nacido vivo \nDE=\tDocumento extranjero \nPT=\tPermiso por protección temporal \nSC=\tSalvoconducto \nAS=\tAdulto sin identificar \nMS=\tMenor sin identificar"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "CC",
+              "CE",
+              "CD",
+              "PA",
+              "PE",
+              "RC",
+              "TI",
+              "CN",
+              "DE",
+              "PT",
+              "SC",
+              "AS",
+              "MS"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 4,
+          "concepto": "Número de documento de identidad de la víctima",
+          "nombre_campo": "Numero_documento_identidad_victima",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Campo obligatorio. Corresponde al número de identificación de la víctima, se debe registrar tal como aparece en el documento de identidad. \n\nPara las víctimas de población especial que registren tipo MS o AS, se deben aplicar las especificaciones de la Resolución 762 de 2023 de la ADRES, o la norma que la modifique o sustituya\n\nPara víctimas extranjeras deben aplicarse las especificaciones de la Circular Externa 024 de 2019.",
+          "reglas": [
+            "Campo obligatorio.",
+            "Corresponde al número de identificación de la víctima, se debe registrar tal como aparece en el documento de identidad.",
+            "Para las víctimas de población especial que registren tipo MS o AS, se deben aplicar las especificaciones de la Resolución 762 de 2023 de la ADRES, o la norma que la modifique o sustituya",
+            "Para víctimas extranjeras deben aplicarse las especificaciones de la Circular Externa 024 de 2019."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 5,
+          "concepto": "Tipo de población especial de la víctima",
+          "nombre_campo": "Tipo_de_poblacion_especial",
+          "tipo_referencia": "01, 02, 10, 14, 16, 17, 22, 25",
+          "longitud": 2,
+          "descripcion_original": "Campo condicionante. Corresponde a la clasificación de población especial definida en la Circular Externa 024 de 2019 del Ministerio de Salud y Protección Social y la Resolución 762 de 2023 de la ADRES, o aquella que la modifique o sustituya.\n\n01 = Población Habitante de calle\n02 = Niños, niñas, adolescentes y jóvenes en proceso administrativo para el restablecimiento de sus derechos\n10 = Población infantil vulnerable bajo protección de instituciones diferentes al ICBF\n14 = Población privada de la libertad a cargo de las entidades territoriales del orden departamental, distrital o municipal e inimputables por trastorno mental en cumplimiento de medida de seguridad\n16 = Adultos mayores de escasos recursos y en estado de abandono en centros de protección\n17 = Comunidades indígenas incluida la población recluida en centros de armonización\n22 = Personas en prisión domiciliaria a cargo del INPEC que no pertenecen al Régimen Contributivo o a un Régimen Especial o de Excepción\n25 = Adolescentes y jóvenes a cargo del ICBF en el sistema de responsabilidad penal para adolescentes",
+          "reglas": [
+            "Campo condicionante.",
+            "Corresponde a la clasificación de población especial definida en la Circular Externa 024 de 2019 del Ministerio de Salud y Protección Social y la Resolución 762 de 2023 de la ADRES, o aquella que la modifique o sustituya.",
+            "01 = Población Habitante de calle\n02 = Niños, niñas, adolescentes y jóvenes en proceso administrativo para el restablecimiento de sus derechos\n10 = Población infantil vulnerable bajo protección de instituciones diferentes al ICBF\n14 = Población privada de la libertad a cargo de las entidades territoriales del orden departamental, distrital o municipal e inimputables por trastorno mental en cumplimiento de medida de seguridad\n16 = Adultos mayores de escasos recursos y en estado de abandono en centros de protección\n17 = Comunidades indígenas incluida la población recluida en centros de armonización\n22 = Personas en prisión domiciliaria a cargo del INPEC que no pertenecen al Régimen Contributivo o a un Régimen Especial o de Excepción\n25 = Adolescentes y jóvenes a cargo del ICBF en el sistema de responsabilidad penal para adolescentes"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "01",
+              "02",
+              "10",
+              "14",
+              "16",
+              "17",
+              "22",
+              "25"
+            ]
+          }
+        },
+        {
+          "no": 6,
+          "concepto": "Primer nombre de la víctima",
+          "nombre_campo": "Primer_nombre_victima",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Campo Obligatorio. Hace referencia al primer nombre de la víctima. Debe registrarse tal como aparece en el documento de identidad.",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Hace referencia al primer nombre de la víctima.",
+            "Debe registrarse tal como aparece en el documento de identidad."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 7,
+          "concepto": "Segundo nombre de la víctima",
+          "nombre_campo": "Segundo_nombre_victima",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al segundo nombre de la víctima, este se debe registrar si aparece en el documento de identidad",
+          "reglas": [
+            "Hace referencia al segundo nombre de la víctima, este se debe registrar si aparece en el documento de identidad"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          }
+        },
+        {
+          "no": 8,
+          "concepto": "Primer apellido de la víctima",
+          "nombre_campo": "Primer_apellido_victima",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Campo Obligatorio: Hace referencia al primer apellido de la víctima, este se debe registrar como aparece en el documento de identidad.",
+          "reglas": [
+            "Campo Obligatorio: Hace referencia al primer apellido de la víctima, este se debe registrar como aparece en el documento de identidad."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 9,
+          "concepto": "Segundo apellido de la víctima",
+          "nombre_campo": "Segundo_apellido_victima",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al segundo apellido de la víctima, este se debe registrar si aparece en el documento de identidad",
+          "reglas": [
+            "Hace referencia al segundo apellido de la víctima, este se debe registrar si aparece en el documento de identidad"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          }
+        },
+        {
+          "no": 10,
+          "concepto": "Dirección de residencia de la víctima",
+          "nombre_campo": "Direccion_residencia_victima",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 100,
+          "descripcion_original": "Hace referencia a la dirección donde vive la víctima: \n\nSi es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA. (Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura). Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE). \n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).\n\nSi es zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento. Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias).\n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).",
+          "reglas": [
+            "Hace referencia a la dirección donde vive la víctima:",
+            "Si es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA.",
+            "(Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura).",
+            "Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE).",
+            "Caracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).",
+            "Si es zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento.",
+            "Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          }
+        },
+        {
+          "no": 11,
+          "concepto": "Código de municipio en el que reside la víctima",
+          "nombre_campo": "Codigo_municipio_residencia_victima",
+          "tipo_referencia": "Numérico",
+          "longitud": 5,
+          "descripcion_original": "Corresponde al código de municipio DIVIPOLA donde vive la víctima",
+          "reglas": [
+            "Corresponde al código de municipio DIVIPOLA donde vive la víctima"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          }
+        },
+        {
+          "no": 12,
+          "concepto": "Teléfono de la víctima",
+          "nombre_campo": "Telefono_victima",
+          "tipo_referencia": "Numérico",
+          "longitud": 10,
+          "descripcion_original": "Corresponde al número de teléfono de contacto de la víctima o de un familiar responsable. \n\nRecuerde que para celular debe empezar por  el número tres (3) y tener diez (10) dígitos.\n\nSi es un teléfono fijo debe iniciar por 60 + indicativo de la ciudad (1 dígito) + número local (7 dígitos)",
+          "reglas": [
+            "Corresponde al número de teléfono de contacto de la víctima o de un familiar responsable.",
+            "Recuerde que para celular debe empezar por  el número tres (3) y tener diez (10) dígitos.",
+            "Si es un teléfono fijo debe iniciar por 60 + indicativo de la ciudad (1 dígito) + número local (7 dígitos)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          }
+        }
+      ]
+    },
+    {
+      "section": "IV. DATOS SITIO DONDE OCURRIÓ EL EVENTO",
+      "fields": [
+        {
+          "no": 13,
+          "concepto": "Naturaleza del evento u Origen de la atención",
+          "nombre_campo": "Naturaleza_del_evento",
+          "tipo_referencia": "01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 25, 26, 27",
+          "longitud": 2,
+          "descripcion_original": "Campo Obligatorio. Indica la naturaleza que genera el evento que origina la reclamación: \n01=Accidente de tránsito\n02=Sismo\n03=Maremoto\n04=Erupción volcánica\n05=Deslizamiento de tierra\n06=Inundación\n07=Avalancha\n08=Incendio natural\n09=Explosión terrorista\n10=Incendio terrorista\n11=Combate\n12=Ataques a Municipios\n13=Masacre\n14=Desplazados\n15= Mina antipersonal\n16=Huracán\n17= Otro\n25=Rayo\n26=Vendaval\n27=Tornado",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Indica la naturaleza que genera el evento que origina la reclamación: \n01=Accidente de tránsito\n02=Sismo\n03=Maremoto\n04=Erupción volcánica\n05=Deslizamiento de tierra\n06=Inundación\n07=Avalancha\n08=Incendio natural\n09=Explosión terrorista\n10=Incendio terrorista\n11=Combate\n12=Ataques a Municipios\n13=Masacre\n14=Desplazados\n15= Mina antipersonal\n16=Huracán\n17= Otro\n25=Rayo\n26=Vendaval\n27=Tornado"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "25",
+              "26",
+              "27"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 14,
+          "concepto": "Descripción del otro evento, si marcó en el campo anterior la opción 17",
+          "nombre_campo": "Descripcion_del_otro_evento",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 40,
+          "descripcion_original": "Especifica el origen del evento únicamente cuando en el campo Naturaleza_del_evento se selecciona la opción (17 = Otro). \nSi seleccionó alguna de las otras opciones el campo debe venir vacío.\n\nSi se selecciona una opción diferente, el campo debe estar vacío. \n\nCuando se selecciona “Otro”, se debe registrar el número del acto administrativo mediante el cual el Ministerio de Salud y Protección Social declaró el evento.",
+          "reglas": [
+            "Especifica el origen del evento únicamente cuando en el campo Naturaleza_del_evento se selecciona la opción (17 = Otro).",
+            "Si seleccionó alguna de las otras opciones el campo debe venir vacío.",
+            "Si se selecciona una opción diferente, el campo debe estar vacío.",
+            "Cuando se selecciona “Otro”, se debe registrar el número del acto administrativo mediante el cual el Ministerio de Salud y Protección Social declaró el evento."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 15,
+          "concepto": "Condición de la víctima",
+          "nombre_campo": "Condicion_victima",
+          "tipo_referencia": "01, 02, 03, 04",
+          "longitud": 2,
+          "descripcion_original": "Aplica únicamente cuando en naturaleza del evento u origen de la atención se marco: 01=Accidente de tránsito\n01 = Conductor\n02 = Peatón\n03 = Ocupante\n04 = Ciclista",
+          "reglas": [
+            "Aplica únicamente cuando en naturaleza del evento u origen de la atención se marco: 01=Accidente de tránsito\n01 = Conductor\n02 = Peatón\n03 = Ocupante\n04 = Ciclista"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "01",
+              "02",
+              "03",
+              "04"
+            ]
+          }
+        },
+        {
+          "no": 16,
+          "concepto": "Fecha de ocurrencia del evento",
+          "nombre_campo": "Fecha_de_ocurrencia_evento",
+          "tipo_referencia": "Formato: AAAA-MM-DD",
+          "longitud": 10,
+          "descripcion_original": "Campo Obligatorio. Corresponde a la fecha de ocurrencia del evento facturado.",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Corresponde a la fecha de ocurrencia del evento facturado."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Formato: AAAA-MM-DD"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 17,
+          "concepto": "Zona de ocurrencia del evento",
+          "nombre_campo": "Zona_de_ocurrencia_evento",
+          "tipo_referencia": "01, 02",
+          "longitud": 2,
+          "descripcion_original": "Campo Obligatorio. Identifica la zona en la cual ocurrió el evento\nZona: \n01=Rural \n02=Urbana",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Identifica la zona en la cual ocurrió el evento\nZona: \n01=Rural \n02=Urbana"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "01",
+              "02"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 18,
+          "concepto": "Código del municipio donde ocurrió el evento",
+          "nombre_campo": "Codigo_municipio_ocurrencia_evento",
+          "tipo_referencia": "Numérico",
+          "longitud": 5,
+          "descripcion_original": "Campo Obligatorio. Corresponde al código del municipio DIVIPOLA donde ocurrió el evento",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Corresponde al código del municipio DIVIPOLA donde ocurrió el evento"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 19,
+          "concepto": "Dirección de ocurrencia del evento",
+          "nombre_campo": "Direccion_de_ocurrencia_evento",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 100,
+          "descripcion_original": "Campo Obligatorio. Hace referencia a la dirección donde ocurrió el evento. \n\nSi es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA. (Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura). Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE). \n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).\n\nSi es Zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento. Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias).\n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Hace referencia a la dirección donde ocurrió el evento.",
+            "Si es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA.",
+            "(Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura).",
+            "Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE).",
+            "Caracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).",
+            "Si es Zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento.",
+            "Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 20,
+          "concepto": "Descripción corta de lo ocurrido en el evento",
+          "nombre_campo": "Descripcion_corta_de_lo_ocurrido_en_el_evento",
+          "tipo_referencia": "Texto",
+          "longitud": 1000,
+          "descripcion_original": "Campo Obligatorio. Corresponde a una descripción breve del evento reclamado (Debe contener mínimo 100 caracteres y máximo 1000 caracteres.)",
+          "reglas": [
+            "Campo Obligatorio.",
+            "Corresponde a una descripción breve del evento reclamado (Debe contener mínimo 100 caracteres y máximo 1000 caracteres.)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "section": "V. DATOS VEHÍCULO",
+      "fields": [
+        {
+          "no": 21,
+          "concepto": "Estado de aseguramiento",
+          "nombre_campo": "Estado_de_aseguramiento",
+          "tipo_referencia": "2, 3, 4, 6, 7 y 8",
+          "longitud": 1,
+          "descripcion_original": "Solo es válido para reclamaciones derivadas de accidentes de tránsito, describe el estado de aseguramiento del vehículo involucrado en el accidente.\n2 = No asegurado\n3 = Vehículo fantasma\n4 = Póliza falsa\n6= Cobertura tarifa diferencial Decreto 2497/2022\n7 = No Asegurado: propietario indeterminado o sin información\n8 = Vehículo sin Placa\n\nSi la naturaleza del evento es diferente de 01 (accidente de tránsito), el campo debe estar vacío.",
+          "reglas": [
+            "Solo es válido para reclamaciones derivadas de accidentes de tránsito, describe el estado de aseguramiento del vehículo involucrado en el accidente.",
+            "2 = No asegurado\n3 = Vehículo fantasma\n4 = Póliza falsa\n6= Cobertura tarifa diferencial Decreto 2497/2022\n7 = No Asegurado: propietario indeterminado o sin información\n8 = Vehículo sin Placa",
+            "Si la naturaleza del evento es diferente de 01 (accidente de tránsito), el campo debe estar vacío."
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "2",
+              "3",
+              "4",
+              "6",
+              "7 y 8"
+            ]
+          },
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 22,
+          "concepto": "Placa del vehículo",
+          "nombre_campo": "Placa_vehiculo",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 10,
+          "descripcion_original": "Hace referencia a la placa del vehículo involucrado, debe corresponder a lo definido en la normatividad vigente.\n\nCuando el campo Naturaleza del evento es diferente a (01 Accidente de tránsito), el campo debe estar vacío.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 o 7 = No Asegurado: propietario indeterminado o sin información).\n\nCuando el estado de aseguramiento es (3 = Vehículo fantasma u 8= Vehículo sin placa) el campo debe estar vacío.",
+          "reglas": [
+            "Hace referencia a la placa del vehículo involucrado, debe corresponder a lo definido en la normatividad vigente.",
+            "Cuando el campo Naturaleza del evento es diferente a (01 Accidente de tránsito), el campo debe estar vacío.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 o 7 = No Asegurado: propietario indeterminado o sin información).",
+            "Cuando el estado de aseguramiento es (3 = Vehículo fantasma u 8= Vehículo sin placa) el campo debe estar vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 23,
+          "concepto": "Tipo del vehículo",
+          "nombre_campo": "Tipo_de_Vehiculo",
+          "tipo_referencia": "01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 14, 17, 19, 20, 21, 22, 23",
+          "longitud": 2,
+          "descripcion_original": "Hace referencia al tipo de vehículo involucrado en el accidente, debe registrar una de las siguientes opciones:\n01 = Automóvil\n02 = Bus\n03 = Buseta\n04 = Camión\n05 = Camioneta\n06 = Campero\n07 = Microbús\n08 = Tractocamión\n09 = Transporte escolar\n10 = Motocicleta\n14 = Motocarro\n17 = Moto triciclo\n19 = Cuatrimoto\n20 = Moto Extranjera\n21 = Vehículo Extranjero\n22 = Volqueta\n23 = Transporte masivo\n\nCuando el campo Naturaleza del evento es diferente a (01 Accidente de tránsito), el campo debe estar vacío.",
+          "reglas": [
+            "Hace referencia al tipo de vehículo involucrado en el accidente, debe registrar una de las siguientes opciones:\n01 = Automóvil\n02 = Bus\n03 = Buseta\n04 = Camión\n05 = Camioneta\n06 = Campero\n07 = Microbús\n08 = Tractocamión\n09 = Transporte escolar\n10 = Motocicleta\n14 = Motocarro\n17 = Moto triciclo\n19 = Cuatrimoto\n20 = Moto Extranjera\n21 = Vehículo Extranjero\n22 = Volqueta\n23 = Transporte masivo",
+            "Cuando el campo Naturaleza del evento es diferente a (01 Accidente de tránsito), el campo debe estar vacío."
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09",
+              "10",
+              "14",
+              "17",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23"
+            ]
+          },
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 24,
+          "concepto": "Código de la Aseguradora",
+          "nombre_campo": "Codigo_de_la_aseguradora",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 6,
+          "descripcion_original": "Hace referencia al código de la Aseguradora autorizada para emitir la póliza SOAT, la cual estaba vigente al momento del accidente de tránsito.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022). Para los restantes eventos y estados de aseguramiento debe venir vacío.",
+          "reglas": [
+            "Hace referencia al código de la Aseguradora autorizada para emitir la póliza SOAT, la cual estaba vigente al momento del accidente de tránsito.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022).",
+            "Para los restantes eventos y estados de aseguramiento debe venir vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 25,
+          "concepto": "Número de póliza SOAT",
+          "nombre_campo": "Numero_de_poliza_SOAT",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Hace referencia al código de póliza SOAT del vehículo involucrado en el Accidente de Tránsito.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022). Para los restantes eventos y estados de aseguramiento debe venir vacío.",
+          "reglas": [
+            "Hace referencia al código de póliza SOAT del vehículo involucrado en el Accidente de Tránsito.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022).",
+            "Para los restantes eventos y estados de aseguramiento debe venir vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 26,
+          "concepto": "Fecha de inicio de vigencia de la póliza",
+          "nombre_campo": "Fecha_de_inicio_de_vigencia_de_la_poliza",
+          "tipo_referencia": "Formato AAAA-MM-DD",
+          "longitud": 10,
+          "descripcion_original": "Hace referencia a la fecha de inicio de vigencia de la póliza SOAT del vehículo involucrado en el Accidente de Tránsito.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022). Para los restantes eventos y estados de aseguramiento debe venir vacío.",
+          "reglas": [
+            "Hace referencia a la fecha de inicio de vigencia de la póliza SOAT del vehículo involucrado en el Accidente de Tránsito.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022).",
+            "Para los restantes eventos y estados de aseguramiento debe venir vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Formato AAAA-MM-DD"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 27,
+          "concepto": "Fecha final de vigencia de la póliza",
+          "nombre_campo": "Fecha_final_de_vigencia_de_la_poliza",
+          "tipo_referencia": "Formato AAAA-MM-DD",
+          "longitud": 10,
+          "descripcion_original": "Hace referencia a la fecha de vencimiento de la póliza SOAT del vehículo involucrado en el Accidente de Tránsito.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022). Para los restantes eventos y estados de aseguramiento debe venir vacío.",
+          "reglas": [
+            "Hace referencia a la fecha de vencimiento de la póliza SOAT del vehículo involucrado en el Accidente de Tránsito.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y estado de aseguramiento es (4 = Póliza falsa o 6 = Cobertura tarifa diferencial Decreto 2497/2022).",
+            "Para los restantes eventos y estados de aseguramiento debe venir vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Formato AAAA-MM-DD"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 28,
+          "concepto": "Número de radicado SIRAS",
+          "nombre_campo": "Numero_de_radicado_SIRAS",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Campo Obligatorio si la Naturaleza del evento es 01 (Accidente de tránsito) y la fecha de ocurrencia es posterior al 01/06/2023.\n\nHace referencia al código que genera el aplicativo SIRAS al reportar el evento.\n\nSi el evento es anterior a 01/06/2023 el campo puede venir vacío.",
+          "reglas": [
+            "Campo Obligatorio si la Naturaleza del evento es 01 (Accidente de tránsito) y la fecha de ocurrencia es posterior al 01/06/2023.",
+            "Hace referencia al código que genera el aplicativo SIRAS al reportar el evento.",
+            "Si el evento es anterior a 01/06/2023 el campo puede venir vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 29,
+          "concepto": "Identificación de cobro por agotamiento de Tope en la Aseguradora",
+          "nombre_campo": "Cobro_por_agotamiento_tope_Aseguradora",
+          "tipo_referencia": "0, 1",
+          "longitud": 1,
+          "descripcion_original": "Permite identificar cuando se están facturando servicios correspondientes póliza por tarifa diferencial. \n\nEl resultado se dará de la siguiente manera: \n0=NO, 1=SI\n\nSe diligencia de manera obligatoria si en el campo \"Naturaleza_del_evento\" diligenció el 01 (Accidente de tránsito) y además el estado de aseguramiento es 6=asegurado Póliza tarifa diferencial /Decreto 2497 de 2022.\n\nSi el estado de aseguramiento es diferente de 6, es decir (2, 3, 4, 7, 8), el campo deberá diligenciarse con el 0=NO. \n\nEl campo debe permanecer vacío si la Naturaleza_del_evento es distinta a 01 (Accidente de tránsito). \n\nRecuerde que si realiza facturación de un caso de póliza diferencial DEBE adjuntar a los documentos de la radicación el Certificado de reconocimiento de póliza de Seguro Obligatorio de Accidentes de Tránsito SOAT que demuestre que el tope para gastos medico quirúrgicos se encuentra AGOTADO.  \nDocumento que debe venir nombrado de la siguiente manera: CRA_# NIT_# de Factura",
+          "reglas": [
+            "Permite identificar cuando se están facturando servicios correspondientes póliza por tarifa diferencial.",
+            "El resultado se dará de la siguiente manera: \n0=NO, 1=SI",
+            "Se diligencia de manera obligatoria si en el campo \"Naturaleza_del_evento\" diligenció el 01 (Accidente de tránsito) y además el estado de aseguramiento es 6=asegurado Póliza tarifa diferencial /Decreto 2497 de 2022.",
+            "Si el estado de aseguramiento es diferente de 6, es decir (2, 3, 4, 7, 8), el campo deberá diligenciarse con el 0=NO.",
+            "El campo debe permanecer vacío si la Naturaleza_del_evento es distinta a 01 (Accidente de tránsito).",
+            "Recuerde que si realiza facturación de un caso de póliza diferencial DEBE adjuntar a los documentos de la radicación el Certificado de reconocimiento de póliza de Seguro Obligatorio de Accidentes de Tránsito SOAT que demuestre que el tope para gastos medico quirúrgicos se encuentra AGOTADO.",
+            "Documento que debe venir nombrado de la siguiente manera: CRA_# NIT_# de Factura"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "0",
+              "1"
+            ]
+          },
+          "debe_vaciarse_en_condiciones": true
+        }
+      ]
+    },
+    {
+      "section": "VI. DATOS PROPIETARIO",
+      "fields": [
+        {
+          "no": 30,
+          "concepto": "Tipo de documento de identidad del propietario",
+          "nombre_campo": "Tipo_de_documento_de_identidad_del_propietario",
+          "tipo_referencia": "CC, CE, CD, PA, PE, DE, PT, NI",
+          "longitud": 2,
+          "descripcion_original": "Define el tipo de documento de identificación del propietario, debe ser: \n\nCC = Cédula de ciudadanía\nCE = Cédula de extranjería\nCD = Carné diplomático\nPA = Pasaporte\nPE = Permiso especial de permanencia\nDE = Documento extranjero \nPT = Permiso de Protección Temporal\nNI= Número de identificación tributario NIT (aplica solo cuando el vehículo pertenece a una persona jurídica)\n\nCampo obligatorio cuando el campo naturaleza del evento es 01 (Accidente de tránsito) y el campo estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)",
+          "reglas": [
+            "Define el tipo de documento de identificación del propietario, debe ser:",
+            "CC = Cédula de ciudadanía\nCE = Cédula de extranjería\nCD = Carné diplomático\nPA = Pasaporte\nPE = Permiso especial de permanencia\nDE = Documento extranjero \nPT = Permiso de Protección Temporal\nNI= Número de identificación tributario NIT (aplica solo cuando el vehículo pertenece a una persona jurídica)",
+            "Campo obligatorio cuando el campo naturaleza del evento es 01 (Accidente de tránsito) y el campo estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "CC",
+              "CE",
+              "CD",
+              "PA",
+              "PE",
+              "DE",
+              "PT",
+              "NI"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 31,
+          "concepto": "Número de documento de identidad del propietario",
+          "nombre_campo": "Numero_de_documento_de_identidad_del_propietario",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Campo obligatorio cuando el campo naturaleza del evento es 01 (Accidente de tránsito) y el campo estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)\n\nRegistrar el número de identificación como aparece  en el documento de identidad o en la tarjeta de propiedad del vehículo.",
+          "reglas": [
+            "Campo obligatorio cuando el campo naturaleza del evento es 01 (Accidente de tránsito) y el campo estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)",
+            "Registrar el número de identificación como aparece  en el documento de identidad o en la tarjeta de propiedad del vehículo."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 32,
+          "concepto": "Primer nombre o razón social del propietario",
+          "nombre_campo": "Primer_nombre_del_propietario_o_razon_social",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al primer nombre del propietario del vehículo involucrado, este se debe registrar como aparece en el documento de identidad o la tarjeta de propiedad del vehículo.\n\nCampo obligatorio cuando el campo naturaleza del evento es 01 (Accidente de tránsito) y el campo estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497 de 2022 u 8 = Vehículo sin Placa)",
+          "reglas": [
+            "Hace referencia al primer nombre del propietario del vehículo involucrado, este se debe registrar como aparece en el documento de identidad o la tarjeta de propiedad del vehículo.",
+            "Campo obligatorio cuando el campo naturaleza del evento es 01 (Accidente de tránsito) y el campo estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497 de 2022 u 8 = Vehículo sin Placa)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 33,
+          "concepto": "Segundo nombre del propietario",
+          "nombre_campo": "Segundo_nombre_del_propietario",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al segundo nombre del propietario del vehículo involucrado, este se debe registrar si aparece en el documento de identidad o la tarjeta de propiedad del vehículo",
+          "reglas": [
+            "Hace referencia al segundo nombre del propietario del vehículo involucrado, este se debe registrar si aparece en el documento de identidad o la tarjeta de propiedad del vehículo"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          }
+        },
+        {
+          "no": 34,
+          "concepto": "Primer apellido del propietario",
+          "nombre_campo": "Primer_apellido_del_propietario",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al primer apellido del propietario del vehículo involucrado, este se debe registrar como aparece en el documento de identidad o la tarjeta de propiedad.",
+          "reglas": [
+            "Hace referencia al primer apellido del propietario del vehículo involucrado, este se debe registrar como aparece en el documento de identidad o la tarjeta de propiedad."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          }
+        },
+        {
+          "no": 35,
+          "concepto": "Segundo apellido del propietario",
+          "nombre_campo": "Segundo_apellido_del_propietario",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al segundo apellido del propietario del vehículo involucrado, este se debe registrar si aparece en el documento de identidad o la tarjeta de propiedad",
+          "reglas": [
+            "Hace referencia al segundo apellido del propietario del vehículo involucrado, este se debe registrar si aparece en el documento de identidad o la tarjeta de propiedad"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          }
+        },
+        {
+          "no": 36,
+          "concepto": "Dirección de residencia del propietario",
+          "nombre_campo": "Direccion_de_residencia_del_propietario",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 100,
+          "descripcion_original": "Hace referencia a la dirección donde vive el propietario del vehículo involucrado en el evento: \n\nSi es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA. (Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura). Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE). \n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).\n\nSi es zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento. Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias).\n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).\n\nCampo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)\n\nCuando el tipo de identificación del propietario es NI (Número de identificación tributario NIT), el campo debe estar vacío.",
+          "reglas": [
+            "Hace referencia a la dirección donde vive el propietario del vehículo involucrado en el evento:",
+            "Si es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA.",
+            "(Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura).",
+            "Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE).",
+            "Caracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).",
+            "Si es zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento.",
+            "Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias).",
+            "Campo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)",
+            "Cuando el tipo de identificación del propietario es NI (Número de identificación tributario NIT), el campo debe estar vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 37,
+          "concepto": "Teléfono de residencia del propietario",
+          "nombre_campo": "Telefono_de_residencia_del_propietario",
+          "tipo_referencia": "Numérico",
+          "longitud": 10,
+          "descripcion_original": "Corresponde al número de teléfono de contacto de la víctima, o de un familiar responsable.\n\nRecuerde que para celular debe empezar por  el número tres (3) y tener diez (10) dígitos. Si es un teléfono fijo debe iniciar por 60 + indicativo de la ciudad (1 dígito) + número local (7 dígitos)\n\nCampo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)\n\nCuando el tipo de identificación del propietario es NI (Número de identificación tributario NIT), el campo debe estar vacío.",
+          "reglas": [
+            "Corresponde al número de teléfono de contacto de la víctima, o de un familiar responsable.",
+            "Recuerde que para celular debe empezar por  el número tres (3) y tener diez (10) dígitos.",
+            "Si es un teléfono fijo debe iniciar por 60 + indicativo de la ciudad (1 dígito) + número local (7 dígitos)",
+            "Campo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)",
+            "Cuando el tipo de identificación del propietario es NI (Número de identificación tributario NIT), el campo debe estar vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        },
+        {
+          "no": 38,
+          "concepto": "Código del municipio de residencia del propietario",
+          "nombre_campo": "Codigo_del_municipio_de_residencia_del_propietario",
+          "tipo_referencia": "Numérico",
+          "longitud": 5,
+          "descripcion_original": "Corresponde al código de municipio DIVIPOLA donde vive el propietario del vehículo.\n\nCampo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)\n\nCuando el tipo de identificación del propietario es NI (Número de identificación tributario NIT), el campo debe estar vacío.",
+          "reglas": [
+            "Corresponde al código de municipio DIVIPOLA donde vive el propietario del vehículo.",
+            "Campo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022 u 8 = Vehículo sin Placa)",
+            "Cuando el tipo de identificación del propietario es NI (Número de identificación tributario NIT), el campo debe estar vacío."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true,
+          "debe_vaciarse_en_condiciones": true
+        }
+      ]
+    },
+    {
+      "section": "VII. DATOS CONDUCTOR",
+      "fields": [
+        {
+          "no": 39,
+          "concepto": "Tipo de documento de identidad del conductor",
+          "nombre_campo": "Tipo_de_documento_de_identidad_del_conductor",
+          "tipo_referencia": "TI, CC, CE, CD, PA, PE, DE, PT, SC, AS, MS",
+          "longitud": 2,
+          "descripcion_original": "Define el tipo de documento de identificación del conductor del vehículo, puede ser: \nTI= Tarjeta de Identidad\nCC = Cédula de ciudadanía\nCE = Cédula de extranjería\nCD = Carné diplomático\nPA = Pasaporte\nPE = Permiso especial de permanencia\nDE = Documento extranjero\nPT = Permiso de protección temporal\nSC= Salvoconducto\nAS= Adulto sin identificación\nMS= Menor sin identificación\n\nCampo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Define el tipo de documento de identificación del conductor del vehículo, puede ser: \nTI= Tarjeta de Identidad\nCC = Cédula de ciudadanía\nCE = Cédula de extranjería\nCD = Carné diplomático\nPA = Pasaporte\nPE = Permiso especial de permanencia\nDE = Documento extranjero\nPT = Permiso de protección temporal\nSC= Salvoconducto\nAS= Adulto sin identificación\nMS= Menor sin identificación",
+            "Campo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "TI",
+              "CC",
+              "CE",
+              "CD",
+              "PA",
+              "PE",
+              "DE",
+              "PT",
+              "SC",
+              "AS",
+              "MS"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 40,
+          "concepto": "Número de documento de identidad del conductor",
+          "nombre_campo": "Número_de_documento_de_identidad_del_conductor",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Corresponde al número de identificación del conductor, se debe registrar tal como aparece en el documento de identidad o en la licencia de conducción. Para los conductores extranjeros con identificación, se debe usar tipo de documento DE, y aplicarse las especificaciones de la Circular Externa 024 de 2019.\n\nCampo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Corresponde al número de identificación del conductor, se debe registrar tal como aparece en el documento de identidad o en la licencia de conducción.",
+            "Para los conductores extranjeros con identificación, se debe usar tipo de documento DE, y aplicarse las especificaciones de la Circular Externa 024 de 2019.",
+            "Campo obligatorio cuando la naturaleza del evento es 01 (Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 41,
+          "concepto": "Primer nombre del conductor",
+          "nombre_campo": "Primer_nombre_del_conductor",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al primer nombre del conductor, este se debe registrar como aparece en el documento de identidad o en la licencia de conducción\n\nCampo obligatorio cuando la naturaleza del evento es 01 Accidente de tránsito y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Hace referencia al primer nombre del conductor, este se debe registrar como aparece en el documento de identidad o en la licencia de conducción",
+            "Campo obligatorio cuando la naturaleza del evento es 01 Accidente de tránsito y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 42,
+          "concepto": "Segundo nombre del conductor",
+          "nombre_campo": "Segundo_nombre_del_conductor",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al segundo nombre del conductor, este se debe registrar si aparece en el documento de identidad\n\nCampo obligatorio cuando la naturaleza del evento es 01 Accidente de tránsito y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Hace referencia al segundo nombre del conductor, este se debe registrar si aparece en el documento de identidad",
+            "Campo obligatorio cuando la naturaleza del evento es 01 Accidente de tránsito y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 43,
+          "concepto": "Primer apellido del conductor",
+          "nombre_campo": "Primer_apellido_del_conductor",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al primer apellido del conductor, este se debe registrar como aparece en el documento de identidad.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Hace referencia al primer apellido del conductor, este se debe registrar como aparece en el documento de identidad.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 44,
+          "concepto": "Segundo apellido del conductor",
+          "nombre_campo": "Segundo_apellido_del_conductor",
+          "tipo_referencia": "Texto",
+          "longitud": 30,
+          "descripcion_original": "Hace referencia al segundo apellido del conductor, este se debe registrar si aparece en el documento de identidad\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Hace referencia al segundo apellido del conductor, este se debe registrar si aparece en el documento de identidad",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Texto"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 45,
+          "concepto": "Código del municipio de residencia del conductor",
+          "nombre_campo": "Codigo_del_municipio_de_residencia_del_conductor",
+          "tipo_referencia": "Numérico",
+          "longitud": 5,
+          "descripcion_original": "Corresponde al código de municipio DIVIPOLA donde vive el conductor.\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Corresponde al código de municipio DIVIPOLA donde vive el conductor.",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 46,
+          "concepto": "Dirección de residencia del conductor",
+          "nombre_campo": "Direccion_de_residencia_del_conductor",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 100,
+          "descripcion_original": "Hace referencia a la dirección donde vive el conductor.\n\nSi es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA. (Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura). Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE). \n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).\n\nSi es Zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento. Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias).\n\nCaracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Hace referencia a la dirección donde vive el conductor.",
+            "Si es Zona Urbana utilizar CARRERA→CRA, CALLE→CL, AVENIDA→AV, TRANSVERSAL→TV, DIAGONAL→DG, AK/KR/CR→CRA.",
+            "(Acepta complementos como referencias cuando se trata de zona de invasión a asentamientos informales sin nomenclatura).",
+            "Como complementos: BIS, letras (A–Z), orientaciones (NORTE/N, SUR/S, ESTE/E, OESTE/O), y unidad (APTO, INT, BL, TORRE).",
+            "Caracteres especiales permitidos NUMERAL (#), GUION (-), PUNTO (.), PARÉNTESIS (()) y BARRA (/).",
+            "Si es Zona Rural utilizar [Vereda|Centro Poblado|Corregimiento] + Municipio + Departamento.",
+            "Puede aceptar complementos (VÍA/KM, FINCA/LOTE, referencias).",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 47,
+          "concepto": "Teléfono de contacto del conductor o familiar responsable",
+          "nombre_campo": "Telefono_de_residencia_del_conductor",
+          "tipo_referencia": "Numérico",
+          "longitud": 10,
+          "descripcion_original": "Corresponde al número de teléfono de contacto del conductor, o de un familiar responsable. Recuerde que para celular debe empezar por  el número tres (3) y tener diez (10) dígitos. Si es un teléfono fijo debe iniciar por 60 + indicativo de la ciudad (1 dígito) + número local (7 dígitos)\n\nCampo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa).",
+          "reglas": [
+            "Corresponde al número de teléfono de contacto del conductor, o de un familiar responsable.",
+            "Recuerde que para celular debe empezar por  el número tres (3) y tener diez (10) dígitos.",
+            "Si es un teléfono fijo debe iniciar por 60 + indicativo de la ciudad (1 dígito) + número local (7 dígitos)",
+            "Campo obligatorio cuando la naturaleza del evento es (01 Accidente de tránsito) y el estado de aseguramiento es (2 = No asegurado, 4 = Póliza falsa, 6 = Cobertura tarifa diferencial Decreto 2497/2022, 7 = No Asegurado: propietario indeterminado o sin información u 8 = Vehículo sin Placa)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "section": "VIII. DATOS ATENCIÓN DE LA VICTIMA",
+      "fields": [
+        {
+          "no": 48,
+          "concepto": "Uso de material de osteosíntesis en la atención",
+          "nombre_campo": "Uso_material_de_osteosintesis_en_la_atencion",
+          "tipo_referencia": "1, 2",
+          "longitud": 1,
+          "descripcion_original": "Especifique si durante la atención médico quirúrgica a la víctima se empleó material de osteosíntesis. Recuerde anexar la factura del material de osteosíntesis y la representación gráfica de la factura validada por la DIAN en caso de ser usado junto con los soportes de atención médica.\n1=SI\n2=No",
+          "reglas": [
+            "Especifique si durante la atención médico quirúrgica a la víctima se empleó material de osteosíntesis.",
+            "Recuerde anexar la factura del material de osteosíntesis y la representación gráfica de la factura validada por la DIAN en caso de ser usado junto con los soportes de atención médica.",
+            "1=SI\n2=No"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "no": 49,
+          "concepto": "Identificación si es atención inicial o se trata de paciente remitido o control",
+          "nombre_campo": "Es_atencion_inicial_paciente_remitido_o_control",
+          "tipo_referencia": "1, 2, 3, 4, 5, 6, 7, 8",
+          "longitud": 1,
+          "descripcion_original": "Permite identificar el tipo de atención facturada en la reclamación que se está presentando según las siguientes opciones: \n\nAtención médica inicial del evento (1) : Aplica para las reclamaciones que presenten sólo servicios médico quirúrgicos realizados durante la primera atención luego de ocurrido el evento.\n\nTransporte Primario (2) : Aplica para reclamaciones que presenten cobro únicamente por transporte primario. \n\nTransporte Secundario (3) :  Aplica para reclamaciones que presenten cobro únicamente por transporte secundario o interinstitucional.\n\nContinuidad de la atención hospitalaria (4): Aplica para reclamaciones de prestadores que atienden a la víctima dando respuesta a una remisión desde el centro de atención inicial. \n\nAtención ambulatoria (5): Aplica para las reclamaciones que presenten únicamente servicios de atención ambulatoria. \n\nAtención médica inicial del evento + transporte primario (6): Aplica para las reclamaciones que presenten servicios de atención inicial del evento e incluyan cobro por transporte primario. \n\nAtención médica inicial del evento + transporte secundario (7):  Aplica para las reclamaciones que presenten servicios de atención inicial del evento e incluyan cobro de transporte secundario o interinstitucional.\n\nAtención médica inicial del evento + transporte primario + transporte secundario (8): Aplica para las reclamaciones que presenten tres servicios: atención inicial del evento, transporte primario y transporte secundario.",
+          "reglas": [
+            "Permite identificar el tipo de atención facturada en la reclamación que se está presentando según las siguientes opciones:",
+            "Atención médica inicial del evento (1) : Aplica para las reclamaciones que presenten sólo servicios médico quirúrgicos realizados durante la primera atención luego de ocurrido el evento.",
+            "Transporte Primario (2) : Aplica para reclamaciones que presenten cobro únicamente por transporte primario.",
+            "Transporte Secundario (3) :  Aplica para reclamaciones que presenten cobro únicamente por transporte secundario o interinstitucional.",
+            "Continuidad de la atención hospitalaria (4): Aplica para reclamaciones de prestadores que atienden a la víctima dando respuesta a una remisión desde el centro de atención inicial.",
+            "Atención ambulatoria (5): Aplica para las reclamaciones que presenten únicamente servicios de atención ambulatoria.",
+            "Atención médica inicial del evento + transporte primario (6): Aplica para las reclamaciones que presenten servicios de atención inicial del evento e incluyan cobro por transporte primario.",
+            "Atención médica inicial del evento + transporte secundario (7):  Aplica para las reclamaciones que presenten servicios de atención inicial del evento e incluyan cobro de transporte secundario o interinstitucional.",
+            "Atención médica inicial del evento + transporte primario + transporte secundario (8): Aplica para las reclamaciones que presenten tres servicios: atención inicial del evento, transporte primario y transporte secundario."
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "section": "IX. DATOS REMISIÓN",
+      "fields": [
+        {
+          "no": 50,
+          "concepto": "Placa de la ambulancia que realiza el traslado secundario (remisiones)",
+          "nombre_campo": "Placa_ambulancia_que_realiza_el_traslado_secundario",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 7,
+          "descripcion_original": "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)\n\nPermite identificar la ambulancia que realiza el traslado del paciente (Transporte secundario, es decir, desde una IPS a otra IPS para continuar con la atención médica).",
+          "reglas": [
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+            "Permite identificar la ambulancia que realiza el traslado del paciente (Transporte secundario, es decir, desde una IPS a otra IPS para continuar con la atención médica)."
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 51,
+          "concepto": "Tipo de servicio de transporte secundario facturado",
+          "nombre_campo": "Tipo_de_servicio_del_transporte_secundario",
+          "tipo_referencia": "1, 2",
+          "longitud": 1,
+          "descripcion_original": "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)\n\nHace referencia al tipo de transporte asistencial utilizado para trasladar a la víctima, las opciones son: \n1 = Transporte básico\n2 = Transporte medicalizado",
+          "reglas": [
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+            "Hace referencia al tipo de transporte asistencial utilizado para trasladar a la víctima, las opciones son: \n1 = Transporte básico\n2 = Transporte medicalizado"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "1",
+              "2"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 52,
+          "concepto": "Código de habilitación del prestador que remite",
+          "nombre_campo": "Codigo_de_habilitacion_del_prestador_que_remite",
+          "tipo_referencia": "Numérico",
+          "longitud": 12,
+          "descripcion_original": "Corresponde al código de habilitación con número de la sede del Prestador de Servicios de Salud que remite al paciente.\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde al código de habilitación con número de la sede del Prestador de Servicios de Salud que remite al paciente.",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 53,
+          "concepto": "Código de habilitación del prestador que recibe",
+          "nombre_campo": "Codigo_de_habilitación_del_prestador_que_recibe",
+          "tipo_referencia": "Numérico",
+          "longitud": 12,
+          "descripcion_original": "Corresponde al código de habilitación con número de la sede del Prestador de Servicios de Salud que recibe al paciente.\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde al código de habilitación con número de la sede del Prestador de Servicios de Salud que recibe al paciente.",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 54,
+          "concepto": "Tipo de documento del Profesional que recibe",
+          "nombre_campo": "TIPO_de_documento_Profesional_que_recibe",
+          "tipo_referencia": "CC, CE, CD, PA, PE, DE, PT",
+          "longitud": 2,
+          "descripcion_original": "Define el tipo de documento de identificación del profesional de salud que recibe, puede ser: \n\nCC = Cédula de ciudadanía\nCE = Cédula de extranjería\nCD = Carné diplomático\nPA = Pasaporte\nPE = Permiso especial de permanencia\nDE = Documento extranjero\nPT = Permiso de Protección Temporal\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Define el tipo de documento de identificación del profesional de salud que recibe, puede ser:",
+            "CC = Cédula de ciudadanía\nCE = Cédula de extranjería\nCD = Carné diplomático\nPA = Pasaporte\nPE = Permiso especial de permanencia\nDE = Documento extranjero\nPT = Permiso de Protección Temporal",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "CC",
+              "CE",
+              "CD",
+              "PA",
+              "PE",
+              "DE",
+              "PT"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 55,
+          "concepto": "Número de documento del profesional que recibe",
+          "nombre_campo": "Numero_de_documento_Profesional_que_recibe",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 20,
+          "descripcion_original": "Corresponde al número de identificación del Profesional que recibe.\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde al número de identificación del Profesional que recibe.",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 56,
+          "concepto": "Fecha de aceptación",
+          "nombre_campo": "Fecha_de_aceptacion",
+          "tipo_referencia": "Formato AAAA-MM-DD",
+          "longitud": 10,
+          "descripcion_original": "Corresponde a la fecha de aceptación de remisión del paciente en la IPS receptora. Formato AAAA-MM-DD\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde a la fecha de aceptación de remisión del paciente en la IPS receptora.",
+            "Formato AAAA-MM-DD",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Formato AAAA-MM-DD"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 57,
+          "concepto": "Hora de aceptación",
+          "nombre_campo": "Hora_aceptacion",
+          "tipo_referencia": "Formato HH:MM (24 Horas)",
+          "longitud": 5,
+          "descripcion_original": "Corresponde a la hora de aceptación de remisión del paciente en la IPS receptora. Formato HH:MM (24 Horas)\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde a la hora de aceptación de remisión del paciente en la IPS receptora.",
+            "Formato HH:MM (24 Horas)",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Secundario (3), Atención médica inicial del evento + transporte secundario (7) o Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Formato HH:MM (24 Horas)"
+          },
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "section": "X. DATOS TRANSPORTE Y MOVILIZACIÓN",
+      "fields": [
+        {
+          "no": 58,
+          "concepto": "Tipo de servicio de transporte primario facturado",
+          "nombre_campo": "Tipo_de_servicio_del_transporte",
+          "tipo_referencia": "1, 2",
+          "longitud": 1,
+          "descripcion_original": "Permite identificar el tipo de servicio que realiza transporte primario desde el lugar de ocurrencia del evento hasta el centro de atención inicial o Institución Prestadora de Servicios de Salud (IPS).\n\n1 = Transporte básico\n2 = Transporte medicalizado\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Permite identificar el tipo de servicio que realiza transporte primario desde el lugar de ocurrencia del evento hasta el centro de atención inicial o Institución Prestadora de Servicios de Salud (IPS).",
+            "1 = Transporte básico\n2 = Transporte medicalizado",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "lista": [
+              "1",
+              "2"
+            ]
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 59,
+          "concepto": "Placa de ambulancia que realiza el transporte primario",
+          "nombre_campo": "Placa_ambulancia_que_realiza_el_traslado",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 7,
+          "descripcion_original": "Permite identificar la ambulancia que realiza transporte primario.\n\nCampo obligatorio si se reclama un transporte primario y ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Permite identificar la ambulancia que realiza transporte primario.",
+            "Campo obligatorio si se reclama un transporte primario y ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 60,
+          "concepto": "Código de habilitación del prestador que recibe en el transporte primario facturado",
+          "nombre_campo": "Codigo_de_habilitacion_del_prestador_que_recibe_transporte_primario",
+          "tipo_referencia": "Numérico",
+          "longitud": 12,
+          "descripcion_original": "Corresponde al código de habilitación con número de la sede del Prestador de Servicios de Salud que recibe al paciente.\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde al código de habilitación con número de la sede del Prestador de Servicios de Salud que recibe al paciente.",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Numérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 61,
+          "concepto": "Transporte de la víctima desde el sitio del evento (Dirección)",
+          "nombre_campo": "Transporte_de_la_victima_desde_el_sitio_del_evento_Direccion",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 100,
+          "descripcion_original": "Corresponde a la dirección exacta donde fue recogida la víctima (lugar de ocurrencia del evento) para el transporte primario reclamado.  \n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde a la dirección exacta donde fue recogida la víctima (lugar de ocurrencia del evento) para el transporte primario reclamado.",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        },
+        {
+          "no": 62,
+          "concepto": "Dirección de la IPS a la que se lleva la víctima en transporte primario",
+          "nombre_campo": "Transporte_de_la_victima_hasta_el_fin_del_recorrido_direccion_IPS",
+          "tipo_referencia": "Alfanumérico",
+          "longitud": 100,
+          "descripcion_original": "Corresponde a la dirección de la IPS a la que fue trasladada la víctima en el transporte primario.\n\nCampo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)",
+          "reglas": [
+            "Corresponde a la dirección de la IPS a la que fue trasladada la víctima en el transporte primario.",
+            "Campo obligatorio cuando el prestador ha seleccionado en el campo Es_atencion_inicial_paciente_remitido_o_control alguna de las siguientes opciones: Transporte Primario (2), Atención médica inicial del evento + transporte primario (6), Atención médica inicial del evento + transporte primario + transporte secundario (8)"
+          ],
+          "validacion_referencia": {
+            "tipo_referencia": "Alfanumérico"
+          },
+          "obligatorio": true
+        }
+      ]
+    }
+  ]
+}

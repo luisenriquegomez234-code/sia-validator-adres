@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "source_file": "Guía_nombramiento_archivos - Primera Vez.xlsx",
+    "sheet": "Hoja1",
+    "purpose": "Reglas de negocio para nombramiento y entrega de archivos de reclamación de primera vez",
+    "generated_at": "2026-05-03"
+  },
+  "global_rules": [
+    {
+      "id": "GR-01",
+      "rule": "La reclamación de primera vez debe organizarse en un archivo comprimido .zip.",
+      "mandatory": true,
+      "pattern": "NIT_AAAAMMDD_CONSECUTIVO.zip",
+      "notes": "El archivo principal del radicado debe seguir exactamente este esquema."
+    },
+    {
+      "id": "GR-02",
+      "rule": "Cada soporte debe nombrarse con el prefijo definido en la guía, seguido del NIT y del número de factura, según el patrón indicado.",
+      "mandatory": true,
+      "notes": "Los prefijos y extensiones no deben alterarse."
+    },
+    {
+      "id": "GR-03",
+      "rule": "La extensión del archivo debe coincidir con el tipo documental indicado en la guía.",
+      "mandatory": true,
+      "notes": "XML, JSON o PDF según corresponda."
+    },
+    {
+      "id": "GR-04",
+      "rule": "Los documentos marcados como obligatorios deben incluirse siempre.",
+      "mandatory": true
+    },
+    {
+      "id": "GR-05",
+      "rule": "Los documentos condicionados solo deben incluirse cuando aplique la condición descrita en la observación.",
+      "mandatory": true
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "soporte": "Archivo .zip para Reclamación de Primera Vez",
+      "filename_pattern": "NIT_AAAAMMDD_CONSECUTIVO.zip",
+      "extension": "zip",
+      "obligation": "obligatorio",
+      "normativa": "Documentos Obligatorios Resolución 2275/2023 del MSPS",
+      "observacion": "Archivo validado por MSPS"
+    },
+    {
+      "id": 2,
+      "soporte": "Factura en formato XML presentada ante la DIAN",
+      "filename_pattern": "FEV_# del NIT_# de factura.xml",
+      "extension": "xml",
+      "obligation": "obligatorio",
+      "normativa": "Documentos Obligatorios Resolución 2275/2023 del MSPS",
+      "observacion": "Archivo validado por MSPS"
+    },
+    {
+      "id": 3,
+      "soporte": "Registro individual de Prestación de Servicios - RIPS",
+      "filename_pattern": "RIP_# del NIT_# de factura.json",
+      "extension": "json",
+      "obligation": "obligatorio",
+      "normativa": "Documentos Obligatorios Resolución 2275/2023 del MSPS",
+      "observacion": "Archivo validado por MSPS"
+    },
+    {
+      "id": 4,
+      "soporte": "Resultado de validación de los RIPS en el Ministerio de Salud y protección Social - CUV",
+      "filename_pattern": "CUV_# del NIT_# de factura.json",
+      "extension": "json",
+      "obligation": "obligatorio",
+      "normativa": "Documentos Obligatorios Resolución 2275/2023 del MSPS",
+      "observacion": "Archivo validado por MSPS"
+    },
+    {
+      "id": 5,
+      "soporte": "Formulario Único de Reclamaciones (FUR)",
+      "filename_pattern": "FUR_# del NIT_# de factura.json",
+      "extension": "json",
+      "obligation": "obligatorio",
+      "normativa": "Documentos obligatorios necesarios para reconocimiento de reclamaciones a cargo de la ADRES",
+      "observacion": "Obligatorio para eventos por accidentes de tránsito, eventos catastróficos de origen natural y terrorista."
+    },
+    {
+      "id": 6,
+      "soporte": "Formulario con el Detallado de Servicio (FUR SERVICIOS)",
+      "filename_pattern": "SER_# del NIT_# de factura.json",
+      "extension": "json",
+      "obligation": "obligatorio",
+      "normativa": "",
+      "observacion": "Obligatorio para reclamaciones de primera vez relacionadas con eventos por accidentes de tránsito, eventos catastróficos de origen natural y terrorista."
+    },
+    {
+      "id": 7,
+      "soporte": "Orden o prescripción facultativa",
+      "filename_pattern": "OPF_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "Documentos anexos a la reclamación según Resolución 2284/2023 del MSPS",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 8,
+      "soporte": "Resumen de atención u hoja de evolución",
+      "filename_pattern": "HEV_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 9,
+      "soporte": "Comprobante de recibido del usuario",
+      "filename_pattern": "CRC_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 10,
+      "soporte": "Hoja de atención odontológica",
+      "filename_pattern": "HAO_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 11,
+      "soporte": "Resultado de los procedimientos de apoyo diagnóstico",
+      "filename_pattern": "PDX_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 12,
+      "soporte": "Hoja de administración de medicamentos",
+      "filename_pattern": "HAM_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 13,
+      "soporte": "Lista de precios",
+      "filename_pattern": "LDP_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 14,
+      "soporte": "Hoja de atención de urgencia",
+      "filename_pattern": "HAU_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 15,
+      "soporte": "Epicrisis",
+      "filename_pattern": "EPI_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 16,
+      "soporte": "Traslado asistencial de pacientes",
+      "filename_pattern": "TAP_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 17,
+      "soporte": "Registro de anestesia",
+      "filename_pattern": "RAN_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 18,
+      "soporte": "Descripción quirúrgica",
+      "filename_pattern": "DQX_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 19,
+      "soporte": "Factura de venta del material de osteosíntesis expedida por el proveedor",
+      "filename_pattern": "FMO_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 20,
+      "soporte": "Copia de la factura de venta por el cobro a la aseguradora SOAT, ADRES o la entidad que haga sus veces",
+      "filename_pattern": "FAT_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Documento a presentar según el servicio y actividad a radicar."
+    },
+    {
+      "id": 21,
+      "soporte": "Factura de venta PDF",
+      "filename_pattern": "FAC_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "Documentos necesarios para reconocimiento de reclamaciones a cargo de la ADRES",
+      "observacion": "Representación Gráfica de la Factura (PDF)"
+    },
+    {
+      "id": 22,
+      "soporte": "Documento para dar aviso a la entidad competente",
+      "filename_pattern": "IPO_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Obligatorio si presenta reclamación por Accidente de Tránsito cubierto por la ADRES."
+    },
+    {
+      "id": 23,
+      "soporte": "Acreditación de víctima de evento natural y terrorista: certificación emitida por Consejo municipal de gestión de riesgo o alcalde como miembro del concejo.",
+      "filename_pattern": "CVE_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Obligatorio si presenta reclamación por Evento Catastrófico (Natural y Terrorista)."
+    },
+    {
+      "id": 24,
+      "soporte": "Certificación de pago por servicios tercerizados: Factura de cobro del tercero con sello de cancelado y / o constancia emitida por la entidad que reclama ante la Adres.",
+      "filename_pattern": "FCT_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Obligatorio si el Prestador de Servicios de Salud en su facturación cuenta con algún soporte por servicio tercerizado."
+    },
+    {
+      "id": 25,
+      "soporte": "Carta de reconocimiento de aseguradora (Documento que anuncia el agotamiento de la cobertura inicial establecida para vehículos asegurados)",
+      "filename_pattern": "CRA_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Obligatorio si el Prestador de Servicios de Salud presenta reclamaciones por póliza diferencial según lo descrito en el Decreto 2497/2022."
+    },
+    {
+      "id": 26,
+      "soporte": "Tarifas interinstitucionales para remisiones",
+      "filename_pattern": "TIR_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "condicional",
+      "normativa": "",
+      "observacion": "Obligatorio si el Prestador de Servicios de Salud en su facturación cuenta con cobro por transporte interinstitucional secundario."
+    },
+    {
+      "id": 27,
+      "soporte": "Cédula de la víctima, Consultas en el RUNT, Copia de documentos SOAT, Tarjeta de propiedad de vehículos, Consulta SIRAS, Consulta BDUA, Formularios FURIPS de la misma IPS o de otra, Formulario FURPEN, etc.",
+      "filename_pattern": "ADM_# del NIT_# de factura.pdf",
+      "extension": "pdf",
+      "obligation": "opcional",
+      "normativa": "Documentos anexos que el Prestador de Servicios de Salud puede anexar según su necesidad y que no se encuentre ya descrito en alguno de los otros documentos nombrados por la Resolución 2284/2023",
+      "observacion": "Anexos adicionales según necesidad."
+    }
+  ]
+}
